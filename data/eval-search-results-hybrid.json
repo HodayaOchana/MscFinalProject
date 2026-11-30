@@ -1,90 +1,90 @@
 {
-  "date": "2026-11-05T14:10:07.850Z",
+  "date": "2026-11-14T18:16:05.209Z",
   "summary": {
     "mode": "hybrid",
     "all": {
       "queries": 40,
-      "hitAt1": 0.53,
-      "hitAt6": 0.72,
-      "mrr": 0.62
+      "hitAt1": 0.63,
+      "hitAt6": 0.78,
+      "mrr": 0.69
     },
     "description": {
       "queries": 20,
-      "hitAt1": 0.35,
-      "hitAt6": 0.5,
-      "mrr": 0.41
+      "hitAt1": 0.45,
+      "hitAt6": 0.6,
+      "mrr": 0.5
     },
     "exact": {
       "queries": 20,
-      "hitAt1": 0.7,
+      "hitAt1": 0.8,
       "hitAt6": 0.95,
-      "mrr": 0.82
+      "mrr": 0.88
     },
-    "medianMs": 864,
-    "p95Ms": 2015
+    "medianMs": 1152,
+    "p95Ms": 1394
   },
   "results": [
     {
       "kind": "description",
       "query": "a boy discovers he is a wizard and goes to a boarding school of magic",
       "rank": 2,
-      "ms": 1373,
+      "ms": 1247,
       "titles": [
         "The Wizard Heir",
         "Harry Potter and the Sorcerer's Stone",
-        "So You Want to Be a Wizard",
         "The Magicians",
-        "Boy's Life",
-        "The Amulet of Samarkand"
+        "So You Want to Be a Wizard",
+        "The Amulet of Samarkand",
+        "Boy's Life"
       ]
     },
     {
       "kind": "description",
       "query": "teenagers forced to fight to the death on live television",
       "rank": 1,
-      "ms": 369,
+      "ms": 279,
       "titles": [
         "The Hunger Games",
         "Eleventh Grade Burns",
         "Gone",
-        "The Troop",
-        "Trials of Death",
-        "Rage"
+        "Rage",
+        "Battle Royale",
+        "Trials of Death"
       ]
     },
     {
       "kind": "description",
       "query": "a totalitarian state watches every citizen and rewrites history",
-      "rank": 4,
-      "ms": 340,
+      "rank": 3,
+      "ms": 308,
       "titles": [
         "We",
         "Methuselah's Children",
-        "The Need for Nations",
         "1984",
-        "The Gulag Archipelago 1918-1956",
-        "State Crime"
+        "The Need for Nations",
+        "Night Watch",
+        "The Gulag Archipelago 1918-1956"
       ]
     },
     {
       "kind": "description",
       "query": "a small home-loving creature joins dwarves on a quest to steal treasure from a dragon",
       "rank": 0,
-      "ms": 342,
+      "ms": 282,
       "titles": [
         "The Dragon Keeper",
-        "The Princess and Curdie",
         "Searching for Dragons",
+        "Eragon",
         "Dragon Slippers",
-        "Where the Mountain Meets the Moon",
-        "Dragondrums"
+        "Dragondrums",
+        "Where the Mountain Meets the Moon"
       ]
     },
     {
       "kind": "description",
       "query": "a girl and a death narrator in Nazi Germany, she steals books",
       "rank": 1,
-      "ms": 365,
+      "ms": 304,
       "titles": [
         "The Book Thief",
         "The Reader",
@@ -98,27 +98,27 @@
       "kind": "description",
       "query": "two teenagers with cancer fall in love and travel to meet an author",
       "rank": 0,
-      "ms": 332,
+      "ms": 273,
       "titles": [
         "Delirium",
         "The History of Love",
         "A Little Life",
-        "Love Anthony",
         "P.S. I Love You",
-        "First Love"
+        "Love Anthony",
+        "On the Island"
       ]
     },
     {
       "kind": "description",
       "query": "a shepherd boy travels to Egypt searching for treasure and his personal legend",
       "rank": 1,
-      "ms": 346,
+      "ms": 282,
       "titles": [
         "The Alchemist",
         "The Story of Babar",
+        "The Horse and His Boy",
         "The Thief",
         "The Lion King: A little Golden Book",
-        "The Horse and His Boy",
         "Taran Wanderer"
       ]
     },
@@ -126,53 +126,53 @@
       "kind": "description",
       "query": "a professor follows clues in paintings to a secret about the church",
       "rank": 1,
-      "ms": 371,
+      "ms": 270,
       "titles": [
         "The Da Vinci Code",
         "The Secret History",
         "Speaking from Among the Bones",
         "The Dark Monk",
         "Heist Society",
-        "The Rembrandt Affair"
+        "From the Mixed-Up Files of Mrs. Basil E. Frankweiler"
       ]
     },
     {
       "kind": "description",
       "query": "a man is stranded alone on Mars and must grow potatoes to survive",
       "rank": 1,
-      "ms": 331,
+      "ms": 268,
       "titles": [
         "The Martian",
         "Stranger in a Strange Land",
         "The Martian Chronicles",
         "The Gods of Mars",
         "Packing for Mars: The Curious Science of Life in the Void",
-        "The Resilient Gardener"
+        "Hatchet"
       ]
     },
     {
       "kind": "description",
       "query": "a young woman marries a rich widower and is haunted by his dead first wife at their estate",
       "rank": 0,
-      "ms": 347,
+      "ms": 274,
       "titles": [
         "Second Glance",
+        "The Bonesetter's Daughter",
         "The Lady in the Lake",
         "The Widow",
-        "The Bonesetter's Daughter",
-        "The Ghost Bride",
-        "The Haunting of Hill House"
+        "The Haunting of Hill House",
+        "The Turn of the Screw"
       ]
     },
     {
       "kind": "description",
       "query": "a wealthy mysterious man throws lavish parties to win back his lost love in the 1920s",
       "rank": 0,
-      "ms": 371,
+      "ms": 328,
       "titles": [
         "A Dangerous Fortune",
-        "The Guest Room",
         "The Luxe",
+        "The Guest Room",
         "Secrets of a Summer Night",
         "Bossman",
         "Manwhore"
@@ -182,12 +182,12 @@
       "kind": "description",
       "query": "a lawyer in the American South defends a black man, seen through his daughter's eyes",
       "rank": 0,
-      "ms": 339,
+      "ms": 337,
       "titles": [
         "Mudbound",
         "The Rainmaker",
-        "Dreams from My Father: A Story of Race and Inheritance",
         "A Time to Kill",
+        "Dreams from My Father: A Story of Race and Inheritance",
         "Native Son",
         "The Color of Water: A Black Man's Tribute to His White Mother"
       ]
@@ -196,111 +196,111 @@
       "kind": "description",
       "query": "a teenage boy leaves prep school and wanders New York feeling everyone is a phony",
       "rank": 0,
-      "ms": 339,
+      "ms": 288,
       "titles": [
         "Invasion of the Boy Snatchers",
+        "The Outsiders",
         "Boy Meets Boy",
         "Prep",
-        "The Outsiders",
         "The Perks of Being a Wallflower",
-        "Gone"
+        "Paper Towns"
       ]
     },
     {
       "kind": "description",
       "query": "children evacuated to a country house find a wardrobe leading to a land of eternal winter",
-      "rank": 2,
-      "ms": 370,
+      "rank": 1,
+      "ms": 300,
       "titles": [
-        "The Winter People",
         "The Lion, the Witch, and the Wardrobe",
+        "The Winter People",
         "The Arctic Incident",
-        "The House We Grew Up In",
+        "The City of Ember",
         "Cabin Fever",
-        "The City of Ember"
+        "The Long Winter"
       ]
     },
     {
       "kind": "description",
       "query": "a desert planet, a noble family, giant worms and a precious spice",
       "rank": 1,
-      "ms": 334,
+      "ms": 299,
       "titles": [
         "Dune",
-        "Shades of Earth",
         "The Great Dune Trilogy",
-        "Elven Star",
+        "Shades of Earth",
+        "The Mote in God's Eye",
         "Out of the Silent Planet",
-        "The Mote in God's Eye"
+        "Elven Star"
       ]
     },
     {
       "kind": "description",
       "query": "a wife disappears on her anniversary and her husband becomes the suspect",
-      "rank": 0,
-      "ms": 347,
+      "rank": 1,
+      "ms": 273,
       "titles": [
+        "Gone Girl",
         "The Silent Wife",
         "Stay Close",
-        "15th Affair",
         "The Widow",
-        "Gone",
-        "Chill Factor"
+        "15th Affair",
+        "Gone"
       ]
     },
     {
       "kind": "description",
       "query": "a hacker and a journalist investigate a decades old disappearance of a girl from a wealthy Swedish family",
       "rank": 0,
-      "ms": 368,
+      "ms": 350,
       "titles": [
-        "Firewall",
         "The Girl Who Played with Fire",
-        "The Man from Beijing",
-        "The Absent One",
+        "Firewall",
         "The Ice Princess",
-        "Jar City"
+        "The Man from Beijing",
+        "Pattern Recognition",
+        "The Absent One"
       ]
     },
     {
       "kind": "description",
       "query": "a dog tells the story of his owner, a race car driver",
       "rank": 1,
-      "ms": 330,
+      "ms": 278,
       "titles": [
         "The Art of Racing in the Rain",
         "One Good Dog",
-        "A Dog's Journey",
+        "A Dog's Purpose",
         "A Dog's Life: The Autobiography of a Stray",
-        "Oogy: The Dog Only a Family Could Love",
-        "Seabiscuit: An American Legend"
+        "Marley and Me: Life and Love With the World's Worst Dog",
+        "Oogy: The Dog Only a Family Could Love"
       ]
     },
     {
       "kind": "description",
       "query": "a boy survives a shipwreck and shares a lifeboat with a tiger",
-      "rank": 0,
-      "ms": 346,
+      "rank": 6,
+      "ms": 312,
       "titles": [
         "The Jungle Book",
         "The Tiger Rising",
         "Captains Courageous",
         "Tiger's Quest",
-        "The Lion King",
-        "Scuffy the Tugboat"
+        "Hatchet",
+        "Life of Pi"
       ]
     },
     {
       "kind": "description",
       "query": "a girl falls in love with a vampire in a rainy town in Washington",
       "rank": 0,
-      "ms": 455,
+      "ms": 282,
       "titles": [
         "Vampire Kisses",
-        "Thirst No. 1: The Last Vampire, Black Blood, and Red Dice",
         "Frostbite",
+        "Thirst No. 1: The Last Vampire, Black Blood, and Red Dice",
         "Girl of Nightmares",
-        "The Haunted",
+        "Breaking Dawn",
         "Origins"
       ]
     },
@@ -308,27 +308,27 @@
       "kind": "exact",
       "query": "Katniss",
       "rank": 1,
-      "ms": 2015,
+      "ms": 1225,
       "titles": [
         "Catching Fire",
-        "The World of the Hunger Games",
         "The Girl Who Was on Fire: Your Favorite Authors on Suzanne Collins' Hunger Games Trilogy",
+        "The World of the Hunger Games",
         "The Hunger Pains: A Parody",
-        "The Hunger Games Tribute Guide",
-        "Ascend"
+        "Ascend",
+        "The Hunger Games Tribute Guide"
       ]
     },
     {
       "kind": "exact",
       "query": "Hogwarts",
       "rank": 1,
-      "ms": 1647,
+      "ms": 1275,
       "titles": [
         "Harry Potter and the Chamber of Secrets",
         "Hogwarts: An Incomplete and Unreliable Guide",
         "Harry Potter and Philosophy: If Aristotle Ran Hogwarts",
-        "Harry Potter and the Prisoner of Azkaban",
         "The Unofficial Harry Potter Cookbook: From Cauldron Cakes to Knickerbocker Glory--More Than 150 Magical Recipes for Wizards and Non-Wizards Alike",
+        "Harry Potter and the Prisoner of Azkaban",
         "Harry Potter Page to Screen: The Complete Filmmaking Journey"
       ]
     },
@@ -336,27 +336,27 @@
       "kind": "exact",
       "query": "Frodo",
       "rank": 1,
-      "ms": 1570,
+      "ms": 1168,
       "titles": [
         "The Fellowship of the Ring",
         "J.R.R. Tolkien 4-Book Boxed Set: The Hobbit and The Lord of the Rings",
         "The Lord of the Rings: The Return of the King: Visual Companion",
         "The Hobbit: Graphic Novel",
-        "The History of the Hobbit, Part One: Mr. Baggins",
-        "From the Two Rivers: The Eye of the World, Part 1"
+        "Hammered",
+        "The History of the Hobbit, Part One: Mr. Baggins"
       ]
     },
     {
       "kind": "exact",
       "query": "Atticus Finch",
       "rank": 2,
-      "ms": 1724,
+      "ms": 1290,
       "titles": [
         "Tricked",
         "Go Set a Watchman",
         "All the Bright Places",
         "The Catcher in the Rye",
-        "Henry Miller",
+        "To Kill a Mockingbird",
         "Mockingbird"
       ]
     },
@@ -364,27 +364,27 @@
       "kind": "exact",
       "query": "Lisbeth Salander",
       "rank": 1,
-      "ms": 1583,
+      "ms": 1152,
       "titles": [
         "The Girl Who Kicked the Hornet's Nest",
         "The Millennium Trilogy",
         "Yellow Crocus",
         "Deerskin",
         "Lirael",
-        "Twice Tempted"
+        "Lolita"
       ]
     },
     {
       "kind": "exact",
       "query": "Hercule Poirot",
       "rank": 1,
-      "ms": 1603,
+      "ms": 1206,
       "titles": [
         "Hercule Poirot's Christmas",
-        "Pooh and the Philosophers",
         "Speaking from Among the Bones",
-        "Unnatural Death",
+        "Harry Potter and the Order of the Phoenix",
         "The Wheel of Darkness",
+        "Unnatural Death",
         "Nemesis"
       ]
     },
@@ -392,7 +392,7 @@
       "kind": "exact",
       "query": "Sherlock Holmes",
       "rank": 1,
-      "ms": 2055,
+      "ms": 1376,
       "titles": [
         "Sherlock Holmes: The Complete Novels and Stories, Volume I",
         "Sherlock Holmes of Baker Street: A Life of the World's First Consulting Detective",
@@ -406,12 +406,12 @@
       "kind": "exact",
       "query": "Mr. Darcy",
       "rank": 1,
-      "ms": 1117,
+      "ms": 1340,
       "titles": [
         "Mr. Darcy's Diary",
         "Mr. Maybe",
-        "Austenland",
         "Fantastic Mr. Fox",
+        "Austenland",
         "Prom and Prejudice",
         "Death Comes to Pemberley"
       ]
@@ -419,14 +419,14 @@
     {
       "kind": "exact",
       "query": "Winterfell",
-      "rank": 2,
-      "ms": 1026,
+      "rank": 1,
+      "ms": 1284,
       "titles": [
-        "A Song of Ice and Fire",
+        "A Game of Thrones",
         "A Game of Thrones: The Graphic Novel, Vol. 1",
         "The World of Ice & Fire: The Untold History of Westeros and the Game of Thrones",
-        "Dragons of Winter Night",
         "Winter's Heart",
+        "Dragons of Winter Night",
         "The Winter King"
       ]
     },
@@ -434,41 +434,41 @@
       "kind": "exact",
       "query": "Paul Atreides",
       "rank": 2,
-      "ms": 1147,
+      "ms": 1345,
       "titles": [
         "House Atreides",
-        "God Emperor of Dune",
+        "Dune",
         "Player Piano",
         "Timbuktu",
-        "Critical Essays on Jean-Paul Sartre",
-        "The Rule of Four"
+        "The Rule of Four",
+        "Up Country"
       ]
     },
     {
       "kind": "exact",
       "query": "Robert Langdon",
       "rank": 1,
-      "ms": 1081,
+      "ms": 1403,
       "titles": [
         "Angels and Demons / The Da Vinci Code",
         "Robert A. Heinlein",
         "Robert Lowell, a Reference Guide",
+        "The Einstein Prophecy",
         "The Idea of Social Structure",
-        "The Short and Tragic Life of Robert Peace: A Brilliant Young Man Who Left Newark for the Ivy League",
-        "Rainbows End"
+        "The Short and Tragic Life of Robert Peace: A Brilliant Young Man Who Left Newark for the Ivy League"
       ]
     },
     {
       "kind": "exact",
       "query": "Heathcliff",
       "rank": 2,
-      "ms": 935,
+      "ms": 1316,
       "titles": [
         "Indebted",
         "Wuthering Heights",
-        "Fall From Grace",
         "Sweet Evil",
-        "The Lost Prince",
+        "Fall From Grace",
+        "The High King",
         "Blood Canticle"
       ]
     },
@@ -476,25 +476,25 @@
       "kind": "exact",
       "query": "Jay Gatsby",
       "rank": 1,
-      "ms": 1431,
+      "ms": 1294,
       "titles": [
         "The Great Gatsby",
         "The Beginning of Everything",
         "The Mysteries of Pittsburgh",
         "Smoke Screen",
-        "The Swans of Fifth Avenue",
-        "Rules of Civility"
+        "Rules of Civility",
+        "The Swans of Fifth Avenue"
       ]
     },
     {
       "kind": "exact",
       "query": "Hazel Grace",
       "rank": 0,
-      "ms": 1128,
+      "ms": 1392,
       "titles": [
         "Amazing Grace",
-        "The Sister",
         "What's So Amazing About Grace?",
+        "The Sister",
         "The Dark Divine",
         "Broken Grace",
         "This Star Won't Go Out: The Life and Words of Esther Grace Earl"
@@ -504,41 +504,41 @@
       "kind": "exact",
       "query": "Bilbo Baggins",
       "rank": 1,
-      "ms": 902,
+      "ms": 1160,
       "titles": [
-        "The History of the Hobbit, Part One: Mr. Baggins",
         "J.R.R. Tolkien 4-Book Boxed Set: The Hobbit and The Lord of the Rings",
         "The Hobbit: Graphic Novel",
         "The Fellowship of the Ring",
-        "The World of Winnie-the-Pooh",
-        "Dog Overboard!"
+        "The History of the Hobbit, Part One: Mr. Baggins",
+        "Winnie-the-Pooh",
+        "The BFG"
       ]
     },
     {
       "kind": "exact",
       "query": "Aslan",
       "rank": 1,
-      "ms": 864,
+      "ms": 1160,
       "titles": [
         "The Silver Chair",
         "The Amber Spyglass",
         "Zealot: The Life and Times of Jesus of Nazareth",
         "No god but God: The Origins, Evolution and Future of Islam",
         "Lirael",
-        "Asinaria"
+        "Erak's Ransom"
       ]
     },
     {
       "kind": "exact",
       "query": "Tris Prior",
       "rank": 1,
-      "ms": 1009,
+      "ms": 1354,
       "titles": [
         "Allegiant",
         "Tris's Book",
         "Prior Bad Acts",
         "War Brides",
-        "Pears' Shilling Cyclopaedia",
+        "A Scanner Darkly",
         "Third Grave Dead Ahead"
       ]
     },
@@ -546,12 +546,12 @@
       "kind": "exact",
       "query": "Edward Cullen",
       "rank": 1,
-      "ms": 1197,
+      "ms": 1344,
       "titles": [
         "The Twilight Saga",
         "Twilight: The Graphic Novel, Vol. 1",
-        "Twilight and History",
         "Twilight and Philosophy: Vampires, Vegetarians, and the Pursuit of Immortality",
+        "Twilight and History",
         "The Miraculous Journey of Edward Tulane",
         "My Lady Jane"
       ]
@@ -560,7 +560,7 @@
       "kind": "exact",
       "query": "Percy Jackson",
       "rank": 1,
-      "ms": 1048,
+      "ms": 1394,
       "titles": [
         "Percy Jackson's Greek Gods",
         "Percy Jackson and the Olympians",
@@ -573,11 +573,11 @@
     {
       "kind": "exact",
       "query": "Tyrion Lannister",
-      "rank": 2,
-      "ms": 925,
+      "rank": 1,
+      "ms": 1206,
       "titles": [
-        "A Knight of the Seven Kingdoms",
         "A Dance with Dragons",
+        "A Knight of the Seven Kingdoms",
         "A Game of Thrones: The Graphic Novel, Vol. 1",
         "The Hundred Thousand Kingdoms",
         "Here be Dragons",

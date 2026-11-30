@@ -1,0 +1,390 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@400;600;700&display=swap">
+<style>
+/* Layout: a single reading column, one section per screen, like turning pages; a sticky progress strip on top.
+   Palette and type follow the BookBridge site ("an old library in autumn"): aged paper, rust, olive, ochre.
+   The site itself is light-only, so this page deliberately keeps that one look. */
+:root{
+  color-scheme:light;
+  --bg:#F7ECD6; --surface:#FFF9EC; --sand:#EEDDBC; --ink:#2E1D14; --ink-soft:#5A4232; --muted:#6B5540;
+  --line:#E8D6B8; --line-strong:#D6BE98;
+  --accent:#A2431F; --accent-dark:#7C2F24; --accent-soft:#F6DCC8;
+  --moss:#5E5A2B; --moss-soft:#E9E4C8; --mark:#C58A2E; --danger:#A2431F;
+  --display:"EB Garamond", "Frank Ruhl Libre", Georgia, serif;
+  --body:"DM Sans", "Assistant", system-ui, sans-serif;
+  --r:4px;
+}
+*{box-sizing:border-box}
+body{background:radial-gradient(1000px 620px at 88% -8%, rgba(214,160,90,.22), transparent 70%), radial-gradient(800px 560px at -8% 105%, rgba(150,90,40,.12), transparent 70%), var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:720px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand b{font-family:var(--display);font-size:1.15rem;color:var(--accent)}
+.brand span{font-size:.85rem;color:var(--muted)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.steps button{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.steps button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.steps button.done{border-color:var(--accent);color:var(--accent)}
+main{max-width:720px;margin:0 auto;padding-block:24px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:2.3rem}
+h2{font-size:1.85rem}
+h3{font-size:1.3rem;margin-top:8px}
+.eyebrow{font-family:var(--display);font-size:1rem;font-variant:small-caps;letter-spacing:.08em;color:var(--accent);font-weight:600}
+.sec-head{border-bottom:3px double var(--line-strong);padding-bottom:12px}
+.lead{color:var(--muted);margin:6px 0 0;max-width:60ch}
+.sec{display:flex;flex-direction:column;gap:18px}
+.sec-head{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
+.q{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line),0 3px 10px rgba(120,80,40,.07);padding:18px;display:flex;flex-direction:column;gap:12px}
+.q.miss{border-color:var(--danger)}
+.q.miss .qt::after{content:" · חסרה תשובה";color:var(--danger);font-weight:400;font-size:.85rem}
+.qt{font-weight:600}
+.qt small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;margin-left:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:.95rem;cursor:pointer;transition:background .15s,border-color .15s}
+.chip:hover{border-color:var(--accent)}
+.chip.sel{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.scale{display:flex;flex-direction:column;gap:6px}
+.dots{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
+.dot{border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);border-radius:5px;padding:10px 0;font:inherit;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.dot:hover{border-color:var(--accent)}
+.dot.sel{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
+.nps .dot{padding:9px 0;font-size:.9rem}
+textarea,input[type=text]{width:100%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:4px;padding:10px 12px;font:inherit;resize:vertical}
+textarea{min-height:80px}
+textarea:focus,input:focus{outline:none;border-color:var(--accent)}
+button:focus-visible,.chip:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.sub{display:flex;flex-direction:column;gap:6px}
+.sub label{font-size:.85rem;color:var(--muted)}
+.task-title{display:flex;gap:10px;align-items:flex-start}
+.task-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--moss-soft);color:var(--moss);display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:1rem}
+.note{background:var(--moss-soft);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:.95rem;color:var(--ink-soft)}
+.intro-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.intro-list li{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line);padding:14px;color:var(--ink-soft)}
+.intro-list b{display:block;font-family:var(--display);font-weight:600;font-size:1.35rem;color:var(--accent)}
+.nav{position:fixed;inset:auto 0 0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav-in{max-width:720px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:10px}
+.btn{border:none;border-radius:5px;padding:10px 24px;font-family:var(--display);font-size:1.1rem;font-weight:600;letter-spacing:.01em;cursor:pointer;transition:background .15s,transform .15s,box-shadow .15s}
+.btn:hover:not([disabled]){transform:translateY(-1px)}
+.btn.pri{background:var(--accent);color:var(--surface)}
+.btn.pri:hover{background:var(--accent-dark);box-shadow:0 10px 24px rgba(162,67,31,.28)}
+.btn.sec2{background:transparent;color:var(--ink);border:1px solid var(--ink);font-weight:500}
+.btn.sec2:hover:not([disabled]){background:var(--ink);color:var(--bg)}
+.btn[disabled]{opacity:.4;cursor:default}
+.saved{font-size:.8rem;color:var(--muted)}
+.done-card{text-align:center;padding:40px 16px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.done-card .big{font-family:var(--display);font-size:2.2rem;color:var(--accent)}
+.err{color:var(--danger)}
+pre.copy{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:240px;overflow:auto;font-size:.8rem;text-align:right;width:100%}
+/* results */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);box-shadow:inset 0 0 0 3px var(--surface),inset 0 0 0 4px var(--line);padding:14px}
+.row .track i{background:#8A3B1E}
+.tile b{display:block;font-family:var(--display);font-size:1.9rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.tile span{font-size:.85rem;color:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:1fr 160px 40px;gap:10px;align-items:center;font-size:.9rem}
+.row .track{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.row .track i{display:block;height:100%;background:var(--accent)}
+.row em{font-style:normal;font-variant-numeric:tabular-nums;text-align:left}
+.quotes{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.quotes li{border-right:3px solid var(--mark);padding:4px 10px;background:var(--surface);border-radius:4px;font-size:.92rem}
+.admin-link{background:none;border:none;color:var(--accent);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+@media (max-width:480px){h1{font-size:1.6rem}.row{grid-template-columns:1fr 90px 36px}.nps .dots{grid-template-columns:repeat(6,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><b>BookBridge · סקר משתמשים</b><span id="stepLabel"></span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <nav class="steps" id="steps" aria-label="חלקי הסקר"></nav>
+  </div>
+</header>
+<main id="main"></main>
+<div class="nav" id="nav">
+  <div class="nav-in">
+    <button class="btn sec2" id="prevBtn" type="button">הקודם</button>
+    <span class="saved" id="savedNote"></span>
+    <button class="btn pri" id="nextBtn" type="button">הבא</button>
+  </div>
+</div>
+
+<script>
+const L5 = ["בכלל לא מסכים/ה","מסכים/ה מאוד"];
+const S = [
+ {id:"intro", short:"פתיחה", title:"תודה שבאת לעזור לנו", intro:true},
+ {id:"a", short:"עליך", eyebrow:"חלק א", title:"קצת עליך", lead:"כדי שנבין מי ענה ונפרש את התשובות נכון.", qs:[
+  {id:"age",t:"גיל",type:"single",o:["18–24","25–34","35–44","45–54","55+"]},
+  {id:"books",t:"כמה ספרים את/ה קורא/ת בשנה?",type:"single",o:["0–2","3–6","7–12","13–24","יותר מ-24"]},
+  {id:"lang",t:"באיזו שפה את/ה קורא/ת?",type:"single",o:["עברית","אנגלית","שתיהן","אחר"]},
+  {id:"genres",t:"אילו ז'אנרים את/ה אוהב/ת?",hint:"אפשר לבחור כמה",type:"multi",o:["מותחן ומתח","רומנטיקה","פנטזיה","מדע בדיוני","ספרות יפה","היסטוריה","עיון ופסיכולוגיה","ביוגרפיות","ילדים ונוער","אחר"]},
+  {id:"discover",t:"איך את/ה בדרך כלל מוצא/ת את הספר הבא?",hint:"אפשר לבחור כמה",type:"multi",o:["המלצת חברים","חנות או ספרייה","Goodreads או אתר דומה","רשתות חברתיות","ביקורות בעיתונות","ChatGPT או צ'אטבוט אחר","אחר"]},
+  {id:"hard",t:"כמה קשה לך היום למצוא ספר שבאמת תאהב/י?",type:"scale",n:5,ends:["קל מאוד","קשה מאוד"]},
+  {id:"device",t:"באיזה מכשיר השתמשת באתר היום?",type:"single",o:["מחשב","נייד","טאבלט"]}
+ ]},
+ {id:"b", short:"משימות", eyebrow:"חלק ב", title:"משימות באתר", lead:"בצע/י כל משימה באתר, ואז סמן/י כאן אם הצלחת וכמה זה היה קל.", qs:[
+  {id:"t1",type:"task",t:"להירשם לאתר ולעבור את תהליך ההיכרות (בחירת ז'אנרים ודירוג ספרים ראשונים)"},
+  {id:"t2",type:"task",t:"לפתוח את עמוד \"בשבילך\" ולעבור על ההמלצות"},
+  {id:"t3",type:"task",t:"למצוא בחיפוש ספר שכבר קראת ולדרג אותו"},
+  {id:"t4",type:"task",t:"לדרג עוד כמה ספרים ולבדוק אם ההמלצות משתנות"},
+  {id:"t5",type:"task",t:"לשאול את הצ'אטבוט על ספר במילים שלך (למשל: \"מותחן קצר עם גיבורה נשית חזקה\")"},
+  {id:"t6",type:"task",t:"לבקש מהצ'אטבוט להוסיף ספר למדף שלך"},
+  {id:"t7",type:"task",t:"לפתוח עמוד ספר, לקרוא ביקורות ולהשאיר תגובה או האשטג בקהילה"},
+  {id:"t8",type:"task",t:"למצוא את המדף שלך ולהעביר ספר ל\"קראתי\""}
+ ]},
+ {id:"c", short:"שימושיות", eyebrow:"חלק ג", title:"כמה נוח להשתמש באתר", lead:"10 משפטים קצרים. סמן/י עד כמה את/ה מסכים/ה עם כל אחד. כאן חשוב לענות על הכול.", qs:[
+  {id:"sus1",t:"אני חושב/ת שאשתמש באתר הזה לעיתים קרובות",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus2",t:"האתר מסובך יותר ממה שצריך",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus3",t:"האתר קל לשימוש",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus4",t:"אצטרך עזרה של מישהו טכני כדי להשתמש באתר",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus5",t:"החלקים השונים של האתר משתלבים היטב זה עם זה",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus6",t:"יש באתר יותר מדי דברים לא עקביים",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus7",t:"רוב האנשים ילמדו להשתמש באתר מהר מאוד",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus8",t:"השימוש באתר מסורבל מאוד",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus9",t:"הרגשתי בטוח/ה כשהשתמשתי באתר",type:"scale",n:5,ends:L5,req:1},
+  {id:"sus10",t:"הייתי צריך/ה ללמוד הרבה לפני שיכולתי להשתמש באתר",type:"scale",n:5,ends:L5,req:1}
+ ]},
+ {id:"c2", short:"עיצוב", eyebrow:"חלק ג (המשך)", title:"רושם ראשון ועיצוב", qs:[
+  {id:"d1",t:"האתר נראה מזמין ונעים לעין",type:"scale",n:5,ends:L5},
+  {id:"d2",t:"הבנתי מהר מה האתר עושה ומה אפשר לעשות בו",type:"scale",n:5,ends:L5},
+  {id:"d3",t:"ההרשמה וההיכרות היו קצרות וברורות",type:"scale",n:5,ends:L5},
+  {id:"d4",t:"היה קל למצוא את מה שחיפשתי",type:"scale",n:5,ends:L5},
+  {id:"d5",t:"הטקסטים באתר ברורים וקריאים",type:"scale",n:5,ends:L5},
+  {id:"d6",t:"האתר עבד מהר, בלי המתנות מעצבנות",type:"scale",n:5,ends:L5},
+  {id:"d7",t:"האתר נוח לשימוש בנייד",hint:"רק אם השתמשת בנייד",type:"scale",n:5,ends:L5},
+  {id:"d8",t:"היה רגע שבו לא ידעת מה לעשות? מתי?",type:"text"}
+ ]},
+ {id:"d", short:"המלצות", eyebrow:"חלק ד", title:"ההמלצות שקיבלת", lead:"פתח/י את \"בשבילך\" ודרג/י את 5 ההמלצות הראשונות.", qs:[
+  {id:"r1",type:"rec",t:"המלצה 1"},{id:"r2",type:"rec",t:"המלצה 2"},{id:"r3",type:"rec",t:"המלצה 3"},{id:"r4",type:"rec",t:"המלצה 4"},{id:"r5",type:"rec",t:"המלצה 5"}
+ ]},
+ {id:"d2", short:"איכות", eyebrow:"חלק ד (המשך)", title:"ההמלצות באופן כללי", qs:[
+  {id:"q1",t:"ההמלצות מתאימות למה שאני אוהב/ת לקרוא",type:"scale",n:5,ends:L5},
+  {id:"q2",t:"ההמלצות מגוונות ולא חוזרות על אותו סוג ספר",type:"scale",n:5,ends:L5},
+  {id:"q3",t:"גיליתי לפחות ספר אחד שלא הכרתי ושמעניין אותי",type:"scale",n:5,ends:L5},
+  {id:"q4",t:"הבנתי למה כל ספר הומלץ לי",type:"scale",n:5,ends:L5},
+  {id:"q5",t:"הייתי סומך/ת על המלצה מהאתר כדי לבחור ספר הבא",type:"scale",n:5,ends:L5},
+  {id:"q6",t:"אחרי שדירגתי עוד ספרים, ההמלצות השתפרו",type:"scale",n:5,ends:L5},
+  {id:"q7",t:"מספר ההמלצות שמוצג מתאים",type:"scale",n:5,ends:L5},
+  {id:"q8",t:"ההמלצות כאן טובות יותר ממה שאני מקבל/ת במקומות אחרים",type:"scale",n:5,ends:L5},
+  {id:"q9",t:"איזו המלצה הייתה הכי טובה, ולמה?",type:"text"},
+  {id:"q10",t:"איזו המלצה הייתה מוזרה או לא קשורה, ולמה?",type:"text"},
+  {id:"q11",t:"מה היה עוזר לך להחליט אם לקרוא ספר מומלץ?",type:"multi",hint:"אפשר לבחור כמה",o:["תקציר","ביקורות","דירוג ממוצע","הסבר למה הומלץ","אורך הספר","דומה לספר שאהבתי"]}
+ ]},
+ {id:"e", short:"צ'אטבוט", eyebrow:"חלק ה", title:"הצ'אטבוט", qs:[
+  {id:"c1",t:"הצ'אטבוט הבין מה ביקשתי, גם כשכתבתי במילים חופשיות",type:"scale",n:5,ends:L5},
+  {id:"c2",t:"הספרים שהוא הציע התאימו לבקשה שלי",type:"scale",n:5,ends:L5},
+  {id:"c3",t:"המידע שנתן על הספרים נראה נכון ומדויק",type:"scale",n:5,ends:L5},
+  {id:"c4",t:"התשובות היו באורך מתאים ובשפה טבעית",type:"scale",n:5,ends:L5},
+  {id:"c5",t:"הוא זכר מה אמרתי קודם בשיחה",type:"scale",n:5,ends:L5},
+  {id:"c6",t:"היה נוח לבצע פעולות באתר דרך הצ'אט (למשל הוספה למדף)",type:"scale",n:5,ends:L5},
+  {id:"c7",t:"הצ'אטבוט הגיב מהר מספיק",type:"scale",n:5,ends:L5},
+  {id:"c8",t:"הרגשתי שאפשר לסמוך עליו",type:"scale",n:5,ends:L5},
+  {id:"c9",t:"מה עדיף לך כדי למצוא ספר?",type:"single",o:["הצ'אטבוט","חיפוש רגיל","עמוד \"בשבילך\"","תלוי במצב"]},
+  {id:"c10",t:"הצ'אטבוט נתן תשובה שגויה או ספר שלא קיים?",type:"single",o:["כן","לא","לא בטוח/ה"]},
+  {id:"c11",t:"אם כן, מה שאלת ומה קיבלת?",type:"text",showIf:["c10","כן"]},
+  {id:"c12",t:"מה עוד היית רוצה שהצ'אטבוט ידע לעשות?",type:"text"}
+ ]},
+ {id:"f", short:"עמוד ספר", eyebrow:"חלק ו", title:"עמוד ספר, מדף וקהילה", qs:[
+  {id:"p1",t:"בעמוד הספר יש את כל המידע שאני צריך/ה כדי להחליט אם לקרוא",type:"scale",n:5,ends:L5},
+  {id:"p2",t:"הביקורות והתגובות של קוראים אחרים עזרו לי",type:"scale",n:5,ends:L5},
+  {id:"p3",t:"ההאשטגים עוזרים לי להבין מהר על מה הספר ואיזו אווירה יש בו",type:"scale",n:5,ends:L5},
+  {id:"p4",t:"היה קל לנהל ספרים במדף שלי",type:"scale",n:5,ends:L5},
+  {id:"p5",t:"הייתי משתתף/ת בקהילה אם הייתי משתמש/ת באתר בקביעות",type:"scale",n:5,ends:L5},
+  {id:"p6",t:"מה חסר לך בעמוד הספר?",type:"text"}
+ ]},
+ {id:"g", short:"שיפורים", eyebrow:"חלק ז", title:"סיכום, ומה כדאי לשפר", qs:[
+  {id:"g1",t:"בסך הכול, כמה את/ה מרוצה מהאתר?",type:"scale",n:5,ends:["לא מרוצה","מרוצה מאוד"]},
+  {id:"nps",t:"עד כמה סביר שתמליץ/י על BookBridge לחבר שאוהב לקרוא?",type:"nps"},
+  {id:"g3",t:"תחזור/י לאתר כשתחפש/י ספר הבא?",type:"single",o:["בטוח","כנראה","לא בטוח/ה","כנראה שלא"]},
+  {id:"g4",t:"מה הכי אהבת באתר?",type:"text"},
+  {id:"g5",t:"מה הכי הציק או בלבל אותך?",type:"text"},
+  {id:"g6",t:"אילו היית יכול/ה לשנות דבר אחד באתר, מה זה היה?",type:"text"},
+  {id:"g7",t:"אילו שיפורים הכי חשובים לך?",hint:"עד 3",type:"multi",max:3,o:["המלצות מדויקות יותר","הסבר ברור למה ספר מומלץ","כפתור \"לא מעניין אותי\" על המלצה","סינון המלצות (ז'אנר, אורך, שפה)","יותר ספרים בעברית","עיצוב וניווט פשוטים יותר","חוויה טובה יותר בנייד","צ'אטבוט חכם או מהיר יותר","קהילה פעילה יותר","קישור לרכישה או לספרייה","מעקב יעדי קריאה","התראות על ספרים חדשים"]},
+  {id:"g8",t:"איזו פונקציה חסרה לך?",type:"text"},
+  {id:"g9",t:"מה היה גורם לך להשתמש באתר קבוע במקום במה שאת/ה משתמש/ת היום?",type:"text"},
+  {id:"g10",t:"יש עוד משהו שתרצה/י להגיד לנו?",type:"text"}
+ ]}
+];
+const QS = S.flatMap(s => s.qs || []);
+const SUS = ["sus1","sus2","sus3","sus4","sus5","sus6","sus7","sus8","sus9","sus10"];
+
+let ans = {}, step = 0, submitted = false, view = "survey";
+
+const DKEY = "bb-survey-draft";
+try { const d = JSON.parse(localStorage.getItem(DKEY) || "null"); if (d) { ans = d.ans || {}; step = d.step || 0; } } catch (e) {}
+function saveDraft(){ try { localStorage.setItem(DKEY, JSON.stringify({ans, step})); } catch (e) {} }
+
+const $ = s => document.querySelector(s);
+function el(tag, attrs = {}, ...kids){
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "style") e.style.cssText = v; else e.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(k));
+  return e;
+}
+function setAns(id, v){ ans[id] = v; saveDraft(); flash(); }
+let flashT; function flash(){ const n = $("#savedNote"); n.textContent = "נשמר כטיוטה"; clearTimeout(flashT); flashT = setTimeout(() => n.textContent = "", 1400); }
+
+function chips(id, opts, multi, max){
+  const wrap = el("div", {class:"chips", role: multi ? "group" : "radiogroup"});
+  const cur = () => ans[id] ?? (multi ? [] : null);
+  opts.forEach(o => {
+    const b = el("button", {type:"button", class:"chip", "aria-pressed":"false"}, o);
+    const paint = () => { const c = cur(); const on = multi ? c.includes(o) : c === o; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on); };
+    b.addEventListener("click", () => {
+      if (multi) { let c = [...cur()]; if (c.includes(o)) c = c.filter(x => x !== o); else { if (max && c.length >= max) return; c.push(o); } setAns(id, c); }
+      else setAns(id, cur() === o ? null : o);
+      wrap.querySelectorAll(".chip").forEach(x => x._paint()); refreshShowIf();
+    });
+    b._paint = paint; paint(); wrap.append(b);
+  });
+  return wrap;
+}
+function scale(id, n, ends, from = 1){
+  const dots = el("div", {class:"dots", style:`--n:${n}`, role:"radiogroup"});
+  for (let i = from; i < from + n; i++) {
+    const b = el("button", {type:"button", class:"dot", "aria-label": String(i)}, String(i));
+    b._v = i; if (ans[id] === i) b.classList.add("sel");
+    b.addEventListener("click", () => { setAns(id, ans[id] === i ? null : i); dots.querySelectorAll(".dot").forEach(d => d.classList.toggle("sel", ans[id] === d._v)); b.closest(".q")?.classList.remove("miss"); });
+    dots.append(b);
+  }
+  return el("div", {class:"scale"}, dots, el("div", {class:"ends"}, el("span", {}, ends[0]), el("span", {}, ends[1])));
+}
+function textIn(id, ph = "כתוב/כתבי כאן…", multi = true){
+  const t = multi ? el("textarea", {id:"f-" + id, placeholder: ph}) : el("input", {type:"text", id:"f-" + id, placeholder: ph});
+  t.value = ans[id] || ""; let tm;
+  t.addEventListener("input", () => { clearTimeout(tm); tm = setTimeout(() => setAns(id, t.value), 300); });
+  return t;
+}
+function question(q, i){
+  const box = el("div", {class:"q", "data-q": q.id});
+  if (q.showIf) box.dataset.showif = JSON.stringify(q.showIf);
+  if (q.type === "task") {
+    box.append(el("div", {class:"task-title"}, el("span", {class:"task-n"}, String(i + 1)), el("div", {class:"qt"}, q.t)),
+      el("div", {class:"sub"}, el("label", {}, "הצלחתי?"), chips(q.id + "_ok", ["כן","חלקית","לא"])),
+      el("div", {class:"sub"}, el("label", {}, "כמה קל היה?"), scale(q.id + "_ease", 5, ["קשה מאוד","קל מאוד"])),
+      el("div", {class:"sub"}, el("label", {}, "הערות (לא חובה)"), textIn(q.id + "_note", "מה קרה?", false)));
+    return box;
+  }
+  if (q.type === "rec") {
+    box.append(el("div", {class:"qt"}, q.t),
+      el("div", {class:"sub"}, el("label", {}, "שם הספר"), textIn(q.id + "_title", "שם הספר שהומלץ", false)),
+      el("div", {class:"sub"}, el("label", {}, "כמה מתאים לטעם שלך?"), scale(q.id + "_fit", 5, ["בכלל לא","מאוד"])),
+      el("div", {class:"sub"}, el("label", {}, "היית קורא/ת אותו?"), chips(q.id + "_read", ["כן","אולי","לא"])),
+      el("div", {class:"sub"}, el("label", {}, "הכרת אותו כבר?"), chips(q.id + "_known", ["כן","לא"])));
+    return box;
+  }
+  box.append(el("div", {class:"qt"}, el("span", {class:"num"}, (i + 1) + "."), q.t, q.hint ? el("small", {}, q.hint) : null));
+  if (q.type === "single") box.append(chips(q.id, q.o));
+  else if (q.type === "multi") box.append(chips(q.id, q.o, true, q.max));
+  else if (q.type === "scale") box.append(scale(q.id, q.n, q.ends));
+  else if (q.type === "nps") { const s = scale(q.id, 11, ["בכלל לא סביר","בטוח שאמליץ"], 0); s.classList.add("nps"); box.append(s); }
+  else if (q.type === "text") box.append(textIn(q.id));
+  return box;
+}
+function refreshShowIf(){
+  document.querySelectorAll("[data-showif]").forEach(b => { const [k, v] = JSON.parse(b.dataset.showif); b.hidden = ans[k] !== v; });
+}
+
+function renderSteps(){
+  const nav = $("#steps"); nav.innerHTML = "";
+  S.forEach((s, i) => nav.append(el("button", {type:"button", class: i === step ? "on" : (i < step ? "done" : ""), onclick: () => go(i)}, s.short)));
+  nav.children[step]?.scrollIntoView({block:"nearest", inline:"center"});
+  $("#barFill").style.width = (step / (S.length - 1) * 100) + "%";
+  $("#stepLabel").textContent = `${step + 1} מתוך ${S.length}`;
+}
+function render(){
+  const m = $("#main"); m.innerHTML = "";
+  $("#nav").hidden = submitted; $(".top").hidden = false;
+  if (submitted) return renderDone();
+  renderSteps();
+  const s = S[step];
+  const sec = el("section", {class:"sec"});
+  if (s.intro) {
+    sec.append(el("div", {class:"sec-head"}, el("span", {class:"eyebrow"}, "BookBridge · פרויקט גמר"), el("h1", {}, s.title),
+      el("p", {class:"lead"}, "BookBridge ממליצה על ספרים לפי הטעם שלך. בסקר הזה נבדוק כמה נוח להשתמש באתר, עד כמה ההמלצות מתאימות לך, ומה כדאי לשפר.")),
+      el("ul", {class:"intro-list"},
+        el("li", {}, el("b", {}, "כ-30 דקות"), "15 דקות באתר ו-15 דקות שאלון"),
+        el("li", {}, el("b", {}, "9 חלקים"), "רוב השאלות הן לחיצה אחת"),
+        el("li", {}, el("b", {}, "בלי שם"), "לא נבקש פרטים מזהים"),
+        el("li", {}, el("b", {}, "אין תשובה נכונה"), "בודקים את האתר, לא אותך")),
+      el("div", {class:"note"}, "פתח/י את האתר בחלון נוסף. בחלק ב יש משימות קצרות לבצע בו, ואחר כך עונים על השאלות. אפשר לחזור לחלקים קודמים בכל שלב, והתשובות נשמרות כטיוטה בדפדפן."));
+  } else {
+    sec.append(el("div", {class:"sec-head"}, el("span", {class:"eyebrow"}, s.eyebrow), el("h2", {}, s.title), s.lead ? el("p", {class:"lead"}, s.lead) : null));
+    s.qs.forEach((q, i) => sec.append(question(q, i)));
+  }
+  m.append(sec); refreshShowIf();
+  $("#prevBtn").disabled = step === 0;
+  $("#nextBtn").textContent = step === 0 ? "מתחילים" : (step === S.length - 1 ? "שליחת הסקר" : "הבא");
+}
+function missing(s){ return (s.qs || []).filter(q => q.req && ans[q.id] == null).map(q => q.id); }
+function go(i){
+  if (i > step) { const miss = missing(S[step]); if (miss.length) { flagMissing(miss); return; } }
+  step = Math.max(0, Math.min(S.length - 1, i)); saveDraft(); render(); window.scrollTo({top:0});
+}
+function flagMissing(ids){
+  ids.forEach(id => document.querySelector(`[data-q="${id}"]`)?.classList.add("miss"));
+  document.querySelector(`[data-q="${ids[0]}"]`)?.scrollIntoView({behavior:"smooth", block:"center"});
+}
+$("#prevBtn").addEventListener("click", () => go(step - 1));
+$("#nextBtn").addEventListener("click", () => { if (step === S.length - 1) submit(); else go(step + 1); });
+
+function susScore(a){
+  if (SUS.some(k => a[k] == null)) return null;
+  let t = 0; SUS.forEach((k, i) => t += i % 2 === 0 ? a[k] - 1 : 5 - a[k]); return t * 2.5;
+}
+let sendState = "idle", sendErr = "";
+function submit(){
+  const miss = S.flatMap(s => missing(s));
+  if (miss.length) { const si = S.findIndex(s => (s.qs || []).some(q => q.id === miss[0])); step = si; render(); flagMissing(miss); return; }
+  submitted = true; sendState = "sending"; render();
+  // One sheet row, the same columns the site's /api/survey sends.
+  const SUB = {task: [["_ok","הצלחתי?"],["_ease","כמה קל"],["_note","הערות"]], rec: [["_title","שם הספר"],["_fit","מתאים לטעם"],["_read","היה קורא/ת"],["_known","הכיר/ה"]]};
+  const val = v => Array.isArray(v) ? v.join(", ") : (v ?? "");
+  const row = [{title: "תאריך", value: new Date().toISOString()}, {title: "ציון SUS", value: susScore(ans) ?? ""}];
+  QS.forEach(q => (SUB[q.type] || [["", null]]).forEach(([k, label]) => row.push({title: label ? `${q.t} · ${label}` : q.t, value: val(ans[q.id + k])})));
+  google.script.run
+    .withSuccessHandler(() => { sendState = "ok"; try { localStorage.removeItem(DKEY); } catch (e) {} render(); })
+    .withFailureHandler(err => { sendState = "fail"; sendErr = String(err && err.message || ""); render(); })
+    .saveRow(row);
+}
+function readable(){
+  const lines = [];
+  S.forEach(s => (s.qs || []).forEach(q => {
+    const keys = q.type === "task" ? ["_ok","_ease","_note"].map(x => q.id + x) : q.type === "rec" ? ["_title","_fit","_read","_known"].map(x => q.id + x) : [q.id];
+    const vals = keys.map(k => ans[k]).filter(v => v != null && v !== "" && !(Array.isArray(v) && !v.length));
+    if (vals.length) lines.push(`${q.t}: ${vals.map(v => Array.isArray(v) ? v.join(", ") : v).join(" | ")}`);
+  }));
+  return lines.join("\n");
+}
+function renderDone(){
+  $(".top").hidden = true;
+  const m = $("#main");
+  const card = el("div", {class:"done-card"});
+  if (sendState === "sending") card.append(el("div", {class:"big"}, "שולח…"));
+  else if (sendState === "ok") card.append(el("div", {class:"big"}, "תודה רבה!"), el("p", {class:"lead"}, "התשובות נשלחו. הן יעזרו לנו לשפר את BookBridge."));
+  else {
+    const txt = readable();
+    const pre = el("pre", {class:"copy", id:"copyBox"}, txt);
+    const btn = el("button", {type:"button", class:"btn pri", onclick: async () => {
+      try { await navigator.clipboard.writeText(txt); btn.textContent = "הועתק"; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "סמנתי את הטקסט, העתק/י ידנית"; }
+    }}, "העתקת התשובות");
+    card.append(el("div", {class:"big"}, "כמעט סיימנו"),
+      el("p", {class:"lead"}, "לא הצלחנו לשמור את התשובות אוטומטית" + (sendErr ? ` (${sendErr})` : "") + ". העתק/י אותן ושלח/י לנו בוואטסאפ או במייל."),
+      btn, pre,
+      el("button", {type:"button", class:"btn sec2", onclick: () => { submitted = false; render(); }}, "חזרה לסקר"));
+  }
+  m.append(card);
+}
+
+render();
+</script>

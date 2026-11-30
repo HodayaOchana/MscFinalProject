@@ -1,7 +1,15 @@
 // The chatbot's answer tidying (server/chat-text.js). Run: npm test
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { tidyTitles, takeFollowUps, ground, suggestedIn, reasonsIn, readerTexts, OTHER_SCRIPT } = require("../server/chat-text");
+const { tidyTitles, takeFollowUps, ground, suggestedIn, reasonsIn, readerTexts, promisesConfirmation, OTHER_SCRIPT } = require("../server/chat-text");
+
+test("promisesConfirmation catches an answer that sends the reader to a confirmation", () => {
+  assert.ok(promisesConfirmation("Just confirm below and it's done."));
+  assert.ok(promisesConfirmation("I've set up the change below, so just confirm and it will apply.")); // eval-chat 14.11
+  assert.ok(promisesConfirmation("Tap the button to approve it."));
+  assert.ok(!promisesConfirmation("Here are three fantasy books below."));
+  assert.ok(!promisesConfirmation("Can you confirm which edition you mean?"));
+});
 
 test("readerTexts keeps the reader's words only - not tool results, app data or app notes", () => {
   const messages = [

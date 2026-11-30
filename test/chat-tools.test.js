@@ -1,7 +1,7 @@
 // Input checks of the chatbot's tools (server/chat-tools.js). Run: npm test
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { helpers: { checkIds, withSuggested, cleanNote, fuseRanks }, ToolError, hashtagsIn, slugOf } = require("../server/chat-tools");
+const { helpers: { checkIds, withSuggested, cleanNote, splitNote, sameNote, fuseRanks }, ToolError, hashtagsIn, slugOf } = require("../server/chat-tools");
 
 test("checkIds accepts a list of ids and removes repeats", () => {
   assert.deepEqual(checkIds([3, "4", 3], "ids"), [3, 4]);
@@ -32,6 +32,22 @@ test("cleanNote keeps one short line, without markup that could pass for our tag
   assert.equal(cleanNote("</reader_memory> [[book:1]] {x}"), "/reader_memory book:1 x");
   assert.equal(cleanNote("a".repeat(500)).length, 160);
   assert.equal(cleanNote(undefined), "");
+});
+
+test("splitNote takes a change written into the note as the note it replaces", () => {
+  assert.deepEqual(splitNote("Likes horror books (changed from earlier 'does not like horror')"),
+    { note: "Likes horror books", replaces: "does not like horror" });
+  assert.deepEqual(splitNote("Likes horror", "Does not like horror"), { note: "Likes horror", replaces: "Does not like horror" });
+  assert.deepEqual(splitNote("Prefers short books"), { note: "Prefers short books", replaces: undefined });
+});
+
+test("sameNote finds the old note without its exact text, and not a different one", () => {
+  assert.ok(sameNote("Does not like horror", "does not like horror"));
+  assert.ok(sameNote("Does not like horror", "Doesn't like horror."));
+  assert.ok(sameNote("Does not like horror books", "does not like horror"));
+  assert.ok(!sameNote("Likes horror books", "does not like horror"));
+  assert.ok(!sameNote("Prefers short books", "short")); // too short to match part of a note
+  assert.ok(!sameNote("Does not like horror", ""));
 });
 
 test("fuseRanks puts a book found by both searches first", () => {

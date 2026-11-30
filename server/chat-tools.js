@@ -76,6 +76,10 @@ const RRF_K = 60;           // fusing the two searches: the standard constant of
 // the search by meaning + the search by words; CHAT_SEARCH=vector = by meaning alone (server/eval-search.js)
 const HYBRID = process.env.CHAT_SEARCH !== "vector";
 const MAX_WORD_SEARCH = 3;  // words in a query that also gets the word search: names and terms, not descriptions
+// A small pull toward books many readers know: by meaning alone, "a boy and a tiger in a lifeboat" put
+// Life of Pi 19th, behind little-known books with similar blurbs. score = sim + PRIOR * ln(1+ratings) / ln(1+max)
+// (server/eval-search.js: description hit@6 50% -> 60%, MRR 0.41 -> 0.50; on open requests ~1 of 6 books changes)
+const POPULARITY_PRIOR = Number(process.env.CHAT_PRIOR ?? 0.08);
 const SHORT_DESCRIPTION = 300;
 const LONG_DESCRIPTION = 1500;
 
@@ -222,6 +226,24 @@ function fuseRanks(lists, k = RRF_K) {
 const MAX_NOTES = 20;
 const MAX_NOTE_CHARS = 160;
 const cleanNote = (text) => String(text || "").replace(/[<>[\]{}]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_NOTE_CHARS);
+// The model sometimes writes the change into the note ("Likes horror (changed from earlier 'does not like horror')")
+// instead of passing replaces - the old note then stays, and the two contradict each other
+const CHANGED_FROM = /\s*\(?\s*(?:changed|updated)\s+from\s+(?:the\s+)?(?:earlier|previous|before)?\s*:?\s*["'\u2018\u201c]?(.+?)["'\u2019\u201d]?\s*\)?\s*$/i;
+function splitNote(note, replaces) {
+  const m = cleanNote(note).match(CHANGED_FROM);
+  if (!m) return { note: cleanNote(note), replaces: replaces ? cleanNote(replaces) : undefined };
+  return { note: cleanNote(note).slice(0, m.index).trim(), replaces: cleanNote(replaces || m[1]) };
+}
+// Is a saved note the one the model meant? Not only the exact text: case, punctuation and
+// a few words more or less ("Does not like horror" / "doesn't like horror books.")
+const noteKey = (text) => String(text || "").toLowerCase().replace(/n't\b/g, " not").replace(/[^a-z0-9\u0590-\u05ff ]/g, " ").replace(/\s+/g, " ").trim();
+function sameNote(saved, meant) {
+  const a = noteKey(saved), b = noteKey(meant);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  return short.length >= 8 && ` ${long} `.includes(` ${short} `);
+}
 const ACTIONS = ["add_to_reading_list", "remove_from_reading_list", "mark_finished", "not_for_me", "rate", "delete_rating",
   "write_review", "delete_review", "post_in_discussion", "delete_post", "set_genres", "set_city", "clear_search_history"];
 const NEEDS_A_BOOK = new Set(["add_to_reading_list", "remove_from_reading_list", "mark_finished", "not_for_me", "rate", "delete_rating", "write_review", "delete_review", "post_in_discussion"]);
@@ -292,6 +314,12 @@ module.exports = function chatTools({ db, recommendFor }) {
   }
 
   // ---------- search_books ----------
+  let topRatings = null; // the most ratings of any book - the scale of the popularity prior
+  async function mostRatings() {
+    if (!topRatings) topRatings = Number((await db.query(`SELECT max(ratings_count) AS m FROM book_popularity;`)).rows[0].m) || 1;
+    return topRatings;
+  }
+
   async function searchBooks(input, ctx) {
     const query = String(input.query || "").trim().slice(0, 500);
     const byTitle = await idsByTitles(input.similar_to_titles);
@@ -357,7 +385,10 @@ module.exports = function chatTools({ db, recommendFor }) {
         [...params, query]
       );
     }
-    const [{ rows: meaningRows }, { rows: wordRows }] = await Promise.all([byMeaning, byWords]);
+    const [{ rows: found }, { rows: byWord }, top] = await Promise.all([byMeaning, byWords, mostRatings()]);
+    const scored = (r) => ({ ...r, score: Number(r.similarity) + POPULARITY_PRIOR * Math.log1p(r.ratings_count || 0) / Math.log1p(top) });
+    const meaningRows = found.map(scored).sort((a, b) => b.score - a.score);
+    const wordRows = byWord.map(scored);
     const rows = fuseRanks([meaningRows, wordRows]);
 
     // one book per series, at most 2 per author, no other edition of a book given as an example
@@ -370,7 +401,7 @@ module.exports = function chatTools({ db, recommendFor }) {
       availability = await getAvailability(db, books.map((b) => b.id), library.where);
       books = books.filter((b) => availability.has(b.id));
     }
-    books = addMatch(books.slice(0, count), (b) => b.similarity);
+    books = addMatch(books.slice(0, count), (b) => b.score);
     const [tags, loved] = await Promise.all([tagsOf(books.map((b) => b.id)), closestLoved(ctx.user?.id, books.map((b) => b.id))]);
     return {
       books: books.map((b) => bookLine(b, {
@@ -674,19 +705,23 @@ module.exports = function chatTools({ db, recommendFor }) {
 
   // ---------- remember_preference ----------
   async function rememberPreference(input, ctx) {
-    const note = cleanNote(input.note);
+    const { note, replaces } = splitNote(input.note, input.replaces);
     if (note.length < 3) throw new ToolError("note is required");
     const { rows: same } = await db.query(`SELECT id FROM chat_reader_notes WHERE user_id = $1 AND lower(note) = lower($2);`, [ctx.user.id, note]);
     if (same[0]) return { alreadyRemembered: true, note };
-    const replaces = input.replaces ? cleanNote(input.replaces) : undefined;
     if (!ctx.actions?.some((a) => a.type === "remember" && a.note === note)) ctx.actions?.push({ type: "remember", note, ...(replaces ? { replaces } : {}) });
     return { notSavedYet: true, preference: note, note: CONFIRM_NOTE };
   }
 
   // The reader confirmed a note on the chat page (POST /api/chat/memory)
-  async function saveNote(userId, note, replaces) {
+  async function saveNote(userId, text, oldNote) {
     // a changed preference replaces the old note - two notes must not contradict each other
-    if (replaces) await db.query(`DELETE FROM chat_reader_notes WHERE user_id = $1 AND lower(note) = lower($2);`, [userId, cleanNote(replaces)]);
+    const { note, replaces } = splitNote(text, oldNote);
+    if (replaces) {
+      const { rows } = await db.query(`SELECT id, note FROM chat_reader_notes WHERE user_id = $1;`, [userId]);
+      const old = rows.filter((r) => sameNote(r.note, replaces)).map((r) => r.id);
+      if (old.length) await db.query(`DELETE FROM chat_reader_notes WHERE user_id = $1 AND id = ANY($2::int[]);`, [userId, old]);
+    }
     const { rows: same } = await db.query(`SELECT id, note FROM chat_reader_notes WHERE user_id = $1 AND lower(note) = lower($2);`, [userId, note]);
     if (same[0]) return same[0];
     const { rows: [saved] } = await db.query(`INSERT INTO chat_reader_notes (user_id, note) VALUES ($1, $2) RETURNING id, note;`, [userId, note]);
@@ -882,8 +917,8 @@ module.exports = function chatTools({ db, recommendFor }) {
       input_schema: {
         type: "object",
         properties: {
-          note: { type: "string", description: "One short sentence, e.g. \"Does not like horror\"." },
-          replaces: { type: "string", description: "The exact old note from <reader_memory> that this one changes, if any." },
+          note: { type: "string", description: "One short sentence about the preference as it is now, e.g. \"Does not like horror\" - not what changed." },
+          replaces: { type: "string", description: "The old note from <reader_memory> that this one changes, copied as it is there, if any." },
         },
         required: ["note"],
       },
@@ -960,4 +995,4 @@ module.exports.ToolError = ToolError;
 module.exports.GENRE_KEYS = GENRE_KEYS;
 module.exports.hashtagsIn = hashtagsIn;
 module.exports.slugOf = slugOf;
-module.exports.helpers = { checkIds, withSuggested, cleanNote, fuseRanks }; // for test/chat-tools.test.js
+module.exports.helpers = { checkIds, withSuggested, cleanNote, splitNote, sameNote, fuseRanks }; // for test/chat-tools.test.js

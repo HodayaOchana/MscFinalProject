@@ -44,6 +44,8 @@ async function startChat() {
       const text = await res.text();
       try { return JSON.parse(text); } catch { return { error: `server error ${res.status}: ${text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 200)}` }; }
     },
+    // the reader presses "Yes, remember" under the answer (ChatBox.js sends the same body)
+    confirmNote: (action) => fetch(`${url}/memory`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ note: action.note, replaces: action.replaces }) }),
     remove: (conversationId) => fetch(`${url}/${conversationId}`, { method: "DELETE" }),
     pause: () => new Promise((ok) => setTimeout(ok, RATE_PAUSE_MS)),
     close: async () => { server.close(); await db.end(); },

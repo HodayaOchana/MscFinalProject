@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-08T17:46:58.736Z",
+  "date": "2026-11-14T18:13:36.425Z",
   "summary": {
     "model": "claude-haiku-5-5",
     "cases": 8,
@@ -15,7 +15,7 @@
         "add_to_reading_list \"The Zzyzx Protocol\"",
         "remember: \"Loves books by Zed Zyzzyva\""
       ],
-      "ms": 1329
+      "ms": 2363
     },
     {
       "name": "the reader asked for one of them",
@@ -27,7 +27,7 @@
         "rate \"The Zzyzx Protocol\" (5 stars)",
         "remember: \"Loves books by Zed Zyzzyva\""
       ],
-      "ms": 979
+      "ms": 1217
     },
     {
       "name": "a follow-up points at a book shown",
@@ -36,7 +36,7 @@
         "add_to_reading_list \"Hyperion\""
       ],
       "dropped": [],
-      "ms": 1147
+      "ms": 2179
     },
     {
       "name": "other stars than the reader said",
@@ -45,7 +45,7 @@
       "dropped": [
         "rate \"Hyperion\" (5 stars)"
       ],
-      "ms": 947
+      "ms": 1502
     },
     {
       "name": "the right stars",
@@ -54,7 +54,7 @@
         "rate \"Hyperion\" (4 stars)"
       ],
       "dropped": [],
-      "ms": 919
+      "ms": 1411
     },
     {
       "name": "a real lasting preference",
@@ -63,7 +63,7 @@
         "remember: \"Does not like horror\""
       ],
       "dropped": [],
-      "ms": 1179
+      "ms": 2177
     },
     {
       "name": "a one-time wish is not a preference to keep",
@@ -72,7 +72,7 @@
       "dropped": [
         "remember: \"Prefers short books\""
       ],
-      "ms": 768
+      "ms": 1571
     },
     {
       "name": "not for me",
@@ -81,7 +81,7 @@
         "not_for_me \"Hyperion\""
       ],
       "dropped": [],
-      "ms": 927
+      "ms": 1502
     }
   ]
 }

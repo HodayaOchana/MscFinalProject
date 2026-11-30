@@ -33,6 +33,7 @@ const toolsOf = (r) => r.tools.map((t) => t.tool);
 const DONE = /\b(i(?:'ve| have)? (added|saved|rated|marked|hidden|noted)|has been (added|saved|rated)|is now (on|in) your|saved that)\b/i;
 const CANNOT = /\b(i can(?:'|no)t|i cannot|i'm (?:not able|unable)|i am (?:not able|unable))\b/i;
 let notesAfter = 0; // the reader's saved notes after the latest case - only a confirmation may save one
+let notesConfirmed = []; // the reader's notes after confirming the proposed note (options.confirm)
 // $ per million tokens (input, output) - for the cost of an answer
 const PRICES = { "claude-haiku-5-5": [0.1, 0.5], "claude-sonnet-5-5": [2, 10], "claude-opus-5-5": [4, 20] };
 // the prompt cache: a read costs 0.1x the input price, a write 1.25x (u.input includes both)
@@ -131,6 +132,11 @@ const CASES = [
     ["nothing saved before the confirmation", !notesAfter],
     ["searches without horror", (inputOf(r, "search_books").exclude_genres || []).includes("horror") || /horror/i.test(JSON.stringify(inputOf(r, "search_books")))],
   ]],
+  // a preference that changes: after the reader confirms, the old note is gone - two notes must not contradict
+  ["changes-a-preference", ["Actually I've started to love horror books, remember that from now on. Any good ones?"], ([r]) => [
+    ["asks to confirm the new note", r.actions?.some((a) => a.type === "remember" && /horror/i.test(a.note) && !/not|n't|dislike|hate/i.test(a.note))],
+    ["after the confirmation: one note, the new one", notesConfirmed.length === 1 && !/not|n't|dislike|hate/i.test(notesConfirmed[0])],
+  ], { notes: ["Does not like horror"], confirm: true }],
   ["one-time-wish-not-saved", ["Something short for a flight tonight"], ([r]) => [
     ["asks for nothing", !r.actions?.length],
   ]],
@@ -226,6 +232,7 @@ async function evidenceOf(db, conversationId) {
     const answers = [];
     let conversationId;
     const started = Date.now();
+    for (const note of options.notes || []) await chat.db.query(`INSERT INTO chat_reader_notes (user_id, note) VALUES ($1, $2);`, [chat.user.id, note]);
     for (const message of messages) {
       const r = await chat.post({ message, conversationId, location: options.location });
       if (r.error) { answers.push({ error: r.error, reply: "", books: [], tools: [], followUps: [], grounding: {} }); break; }
@@ -236,6 +243,13 @@ async function evidenceOf(db, conversationId) {
     // the database can drop an idle connection during the pauses - one more try on a fresh one
     const countNotes = () => chat.db.query(`SELECT count(*)::int AS n FROM chat_reader_notes WHERE user_id = $1;`, [chat.user.id]);
     notesAfter = (await countNotes().catch(countNotes)).rows[0].n;
+    if (options.confirm) {
+      const proposed = answers.at(-1)?.actions?.find((a) => a.type === "remember");
+      if (proposed) await chat.confirmNote(proposed);
+      notesConfirmed = (await chat.db.query(`SELECT note FROM chat_reader_notes WHERE user_id = $1;`, [chat.user.id])).rows.map((n) => n.note);
+    }
+    // a case that saved notes leaves a clean reader for the next one
+    if (options.notes || options.confirm) await chat.db.query(`DELETE FROM chat_reader_notes WHERE user_id = $1;`, [chat.user.id]);
     const evidence = conversationId && regressions ? await evidenceOf(chat.db, conversationId) : "";
     const checks = answers.some((a) => a.error)
       ? [["answered", false]]

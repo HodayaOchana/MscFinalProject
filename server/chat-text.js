@@ -103,4 +103,8 @@ function reasonsIn(reply) {
 // Hebrew, Arabic, Cyrillic, Greek, CJK... - a message the bot should still answer in English
 const OTHER_SCRIPT = /[\u0370-\u03ff\u0400-\u04ff\u0590-\u05ff\u0600-\u06ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/;
 
-module.exports = { tidyTitles, takeFollowUps, ground, suggestedIn, reasonsIn, readerTexts, OTHER_SCRIPT, BOOK_MARKER };
+// The answer tells the reader to confirm something under it ("just confirm below", "I've set up the change
+// below, so just confirm") - chat.js checks that an action was really proposed, or no confirmation appears
+const promisesConfirmation = (text) => /\b(confirm|approve)\b/i.test(text) && /\b(below|button)\b/i.test(text);
+
+module.exports = { tidyTitles, takeFollowUps, ground, suggestedIn, reasonsIn, readerTexts, promisesConfirmation, OTHER_SCRIPT, BOOK_MARKER };
