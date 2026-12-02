@@ -105,8 +105,8 @@ function sessionEnded() {
     leaving = true;
     try { sessionStorage.setItem("bb-session-ended", "1"); } catch {}
     // a full page load on purpose: after signing out, nothing of the old session stays in memory
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     const next = encodeURIComponent(window.location.pathname + window.location.search);
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     authClient.signOut().catch(() => {}).finally(() => window.location.assign(`/auth/sign-in?next=${next}`));
   }
   return new Error("Your session ended – taking you to sign in…");

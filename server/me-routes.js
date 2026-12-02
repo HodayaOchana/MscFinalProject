@@ -50,7 +50,7 @@ const { computeInsights } = require("./insights");
 const { computeAuthorInsights, computeAudience } = require("./author-insights");
 const mailer = require("./mailer");
 const publishers = require("./publishers");
-const { peekInfo, warmPeek, addPeek } = require("./book-peek");
+const { peekInfo, addPeek } = require("./book-peek");
 const { freshRows } = require("./fresh-rows");
 const { emailPublisher, verifiedNamesOf, RESEND_HOURS } = require("./author-verification");
 const { authorPage, knownPenName, profilesTable, cleanWebsite } = require("./author-profiles");
@@ -508,8 +508,6 @@ module.exports = function meRoutes({ db, hybrid, requireUser, h }) {
     ...(b.main_genres || []).flatMap((v) => GOODREADS_KEY.get(v) || []),
     ...(b.goodbooks_id ? [] : (b.categories || []).flatMap((v) => GOOGLE_KEY.get(v) || LABEL_KEY.get(v) || [])),
   ])];
-
-  warmPeek(db); // sum the dataset ratings at server start, so the first visitor does not wait
 
   router.get("/recommendations/rows", wrap(async (req, res) => {
     // the library filter: the raw form goes to the model (it checks it again), the checked form to the fresh shelves

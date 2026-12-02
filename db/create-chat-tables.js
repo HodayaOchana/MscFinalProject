@@ -113,6 +113,13 @@ CREATE TABLE IF NOT EXISTS chat_reader_notes (
   created_at  timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS chat_reader_notes_user ON chat_reader_notes (user_id, created_at);
+-- the rate limit (server/chat.js): one row per message or translation, kept for an hour.
+-- In the database because the server runs as several copies (Vercel), not one process
+CREATE TABLE IF NOT EXISTS chat_rate (
+  user_id  int NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  at       timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS chat_rate_user ON chat_rate (user_id, at);
 ALTER TABLE chat_messages DROP CONSTRAINT IF EXISTS chat_messages_role_check;
 ALTER TABLE chat_messages ADD CONSTRAINT chat_messages_role_check CHECK (role IN ('user', 'assistant', 'system'));
 `;

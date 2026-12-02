@@ -5,12 +5,13 @@
  *   avgRating   - the average of ALL ratings of the book: goodbooks dataset + BookBridge users
  *   ratingCount - how many ratings that average is based on
  *
- * The dataset never changes, so its sums are read ONCE per server run (one pass,
- * a few seconds, ~10k books kept in memory). Per request only user_ratings (small)
- * is read. Averaging millions of dataset rows on every page load made pages hang.
+ * The dataset's stars per book come from book_popularity (ratings_sum / ratings_count,
+ * hybrid/build-popularity.js) - only the books asked for. Averaging millions of dataset
+ * rows on every page load made pages hang; summing them once per server run is too slow
+ * on Vercel, where every new copy of the server is a new run. A book_popularity built
+ * before ratings_sum existed falls back to that one pass (kept in memory).
  *
- *   const { addPeek, warmPeek } = require("./book-peek");
- *   warmPeek(db);                         // at server start
+ *   const { addPeek } = require("./book-peek");
  *   const books2 = await addPeek(db, books);   // adds the three fields to each book
  */
 
@@ -22,8 +23,8 @@ function shorten(text, max = 260) {
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max - 40)).replace(/[\s,;:.\-–]+$/, "")}…`;
 }
 
-let datasetSums = null; // Promise<Map<book_id, { s, n }>>
-function warmPeek(db) {
+let datasetSums = null; // Promise<Map<book_id, { s, n }>> - only without book_popularity.ratings_sum
+function sumAllDataset(db) {
   if (!datasetSums) {
     const t = Date.now();
     datasetSums = db
@@ -41,12 +42,24 @@ function warmPeek(db) {
   return datasetSums;
 }
 
+/** Map<book_id, { s, n }> of the dataset's ratings, for these books */
+async function datasetFor(db, ids) {
+  try {
+    const { rows } = await db.query(
+      `SELECT book_id, ratings_sum AS s, ratings_count AS n FROM book_popularity WHERE book_id = ANY($1::int[]);`, [ids]);
+    return new Map(rows.map((r) => [r.book_id, r]));
+  } catch (err) {
+    if (err.code !== "42703") throw err; // 42703: no ratings_sum column yet
+    return sumAllDataset(db);
+  }
+}
+
 /** Map<bookId, { blurb, avgRating, ratingCount }> */
 async function peekInfo(db, ids) {
   ids = [...new Set(ids)];
   if (!ids.length) return new Map();
   const [sums, { rows: books }, { rows: mine }] = await Promise.all([
-    warmPeek(db),
+    datasetFor(db, ids),
     db.query(`SELECT id, left(description, 400) AS d FROM books WHERE id = ANY($1::int[]);`, [ids]),
     db.query(`SELECT book_id, sum(rating)::int AS s, count(*)::int AS n FROM user_ratings WHERE book_id = ANY($1::int[]) GROUP BY book_id;`, [ids]),
   ]);
@@ -65,4 +78,4 @@ async function addPeek(db, books) {
   return books.map((b) => ({ ...b, ...(info.get(b.id) || {}) }));
 }
 
-module.exports = { addPeek, peekInfo, warmPeek, shorten };
+module.exports = { addPeek, peekInfo, shorten };

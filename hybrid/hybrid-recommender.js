@@ -180,12 +180,14 @@ async function alsCandidates(model, bookIds, stars) {
   return cands;
 }
 
-// Global mean rating (all readers) - read once
+// Global mean rating (all readers) - read once, from the per-book sums (not the 2M rows);
+// a book_popularity without ratings_sum (42703) -> the rows themselves
 let globalMeanPromise = null;
 function getGlobalMean() {
   if (!globalMeanPromise) {
     globalMeanPromise = pool
-      .query(`SELECT avg(rating)::float8 AS m FROM dataset_ratings;`)
+      .query(`SELECT sum(ratings_sum)::float8 / sum(ratings_count) AS m FROM book_popularity;`)
+      .catch((err) => (err.code === "42703" ? pool.query(`SELECT avg(rating)::float8 AS m FROM dataset_ratings;`) : Promise.reject(err)))
       .then((r) => r.rows[0].m || 3.9);
   }
   return globalMeanPromise;

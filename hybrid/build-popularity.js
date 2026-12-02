@@ -1,7 +1,8 @@
 /**
  * Builds the table `book_popularity`, used by the hybrid recommender:
  *   for every book that has ratings - how many ratings, and how many of them
- *   are 4-5 stars ("liked"). Popularity = liked_count.
+ *   are 4-5 stars ("liked"). Popularity = liked_count. ratings_sum (the stars
+ *   added up) gives the average without reading the 2M dataset rows (server/book-peek.js).
  *
  * A book that is NOT in this table has no ratings at all (e.g. Google books).
  * The hybrid uses that to decide which books only CBF can judge.
@@ -9,7 +10,7 @@
  * Re-run after loading more ratings (load_rating.js). It replaces the table.
  *
  * Run:
- *   node HYBRID/build-popularity.js
+ *   node hybrid/build-popularity.js
  */
 
 const { Pool } = require("pg");
@@ -33,7 +34,8 @@ async function main() {
       CREATE TABLE book_popularity AS
       SELECT book_id,
              count(*)::int                             AS ratings_count,
-             count(*) FILTER (WHERE rating >= 4)::int  AS liked_count
+             count(*) FILTER (WHERE rating >= 4)::int  AS liked_count,
+             sum(rating)::int                          AS ratings_sum
       FROM dataset_ratings
       GROUP BY book_id;`);
     await client.query(`ALTER TABLE book_popularity ADD PRIMARY KEY (book_id);`);

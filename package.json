@@ -1,12 +1,12 @@
 {
-  "name": "books-import",
+  "name": "bookbridge",
   "version": "1.0.0",
-  "description": "Import books from Google Books API into a PostgreSQL 'books' table",
-  "main": "import-books.js",
+  "description": "BookBridge - book recommendations (API server, recommenders, data scripts)",
+  "main": "server/server.js",
   "type": "commonjs",
   "scripts": {
-    "start": "node import-books.js",
-    "test": "node --test \"test/*.test.js\""
+    "start": "node server/server.js",
+    "test": "node --test test/"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",

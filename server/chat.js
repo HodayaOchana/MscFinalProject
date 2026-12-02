@@ -560,15 +560,18 @@ module.exports = function chatRoutes({ db, requireUser, recommendFor, h }) {
   }
   const withoutLocation = (places) => ({ here: null, branches: places.branches.map(({ distanceKm, ...b }) => b) }); // eslint-disable-line no-unused-vars
 
-  // ---------- rate limit: messages per reader (in memory - one server) ----------
-  const sent = new Map(); // userId -> timestamps of recent messages
-  function checkRate(userId) {
-    const now = Date.now();
-    const recent = (sent.get(userId) || []).filter((t) => now - t < 3600_000);
-    if (recent.filter((t) => now - t < 60_000).length >= RATE.perMinute) throw new ChatError(429, "that's a lot of messages at once - wait a few seconds and try again");
-    if (recent.length >= RATE.perHour) throw new ChatError(429, "you've reached the hourly limit of messages - please come back a bit later");
-    recent.push(now);
-    sent.set(userId, recent);
+  // ---------- rate limit: messages per reader (table chat_rate - the server runs as several copies) ----------
+  async function checkRate(userId) {
+    const { rows: [recent] } = await db.query(
+      `SELECT count(*) FILTER (WHERE at > now() - interval '1 minute')::int AS minute, count(*)::int AS hour
+         FROM chat_rate WHERE user_id = $1 AND at > now() - interval '1 hour';`, [userId]
+    ).catch((err) => (err.code === "42P01" ? { rows: [null] } : Promise.reject(err))); // no table yet (db/create-chat-tables.js)
+    if (!recent) return;
+    if (recent.minute >= RATE.perMinute) throw new ChatError(429, "that's a lot of messages at once - wait a few seconds and try again");
+    if (recent.hour >= RATE.perHour) throw new ChatError(429, "you've reached the hourly limit of messages - please come back a bit later");
+    await db.query( // this reader's rows older than the hour are not needed any more
+      `WITH old AS (DELETE FROM chat_rate WHERE user_id = $1 AND at < now() - interval '1 hour')
+       INSERT INTO chat_rate (user_id) VALUES ($1);`, [userId]);
   }
 
   // ---------- routes ----------
@@ -726,7 +729,7 @@ module.exports = function chatRoutes({ db, requireUser, recommendFor, h }) {
     if (!message) throw new ChatError(400, "message is required");
     if (message.length > MAX_MESSAGE_CHARS) throw new ChatError(400, `message is too long (up to ${MAX_MESSAGE_CHARS} characters)`);
     getClient(); // a clear error before anything else
-    checkRate(req.user.id);
+    await checkRate(req.user.id);
     let about = null;
     if (req.body.bookId !== undefined) {
       const id = Number(req.body.bookId);
@@ -867,7 +870,7 @@ module.exports = function chatRoutes({ db, requireUser, recommendFor, h }) {
     if (!text) throw new ChatError(400, "text is required");
     if (!language) throw new ChatError(400, `can translate to: ${Object.keys(TRANSLATE_TO).join(", ")}`);
     if (text.length > MAX_TRANSLATE_CHARS) throw new ChatError(400, "this answer is too long to translate");
-    checkRate(req.user.id);
+    await checkRate(req.user.id);
     const response = await getClient().messages.create({
       model: MODEL,
       max_tokens: 8000,

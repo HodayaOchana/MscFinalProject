@@ -6,7 +6,6 @@ docs
 logs
 scripts
 test
-tries
 db
 node_modules
 .env
