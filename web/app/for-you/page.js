@@ -17,7 +17,6 @@ import { Candle, Drift } from "@/components/Seasonal";
 import ShelfGallery from "@/components/ShelfGallery";
 import BookshelfLoader from "@/components/BookshelfLoader";
 import Toast, { useToast } from "@/components/Toast";
-import { FlameIcon } from "@/components/Icons";
 import { api } from "@/lib/api";
 import { authClient } from "@/lib/auth/client";
 import { scrollToNewItem } from "@/lib/scroll";
@@ -197,7 +196,7 @@ export default function ForYouPage() {
             </ShelfRow>
           )}
           {ready && top.length > 0 && (
-            <ShelfRow id="shelf-top" title={firstName ? `${firstName}'s top 10` : "Top 10 for you"} subtitle={<>The warmer the <span className="inline-block align-[-2px] text-rust"><FlameIcon /></span>, the closer the match. Tap the little cover to see why.</>} count={top.length}>
+            <ShelfRow id="shelf-top" title={firstName ? `${firstName}'s top 10` : "Top 10 for you"} subtitle="The more books on the shelf, the closer the match. Tap the little cover to see why." count={top.length}>
               {top.map((b, i) => card(b, b.id, i + 1, i))}
             </ShelfRow>
           )}

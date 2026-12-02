@@ -7,7 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Cover from "./Cover";
 import Leaf from "./Leaf";
-import { Warmth } from "./BookFit";
+import { FitShelf } from "./BookFit";
 import { ArrowIcon, XIcon } from "./Icons";
 import { api } from "@/lib/api";
 import { addedToBasket, leftBasket } from "@/lib/basket";
@@ -58,7 +58,7 @@ export default function PickStories({ books, onClose, onToast }) {
           <span className="eyebrow mt-2 pe-24">Today&apos;s picks</span>
           <h2 dir="auto" className="m-0 font-serif text-[30px] font-semibold leading-tight">{book.title}</h2>
           <span className="text-sm text-muted">{book.authors?.[0]}</span>
-          {book.match > 0 && <Warmth match={book.match} />}
+          {book.match > 0 && <FitShelf match={book.match} large />}
           {book.reasonText && (
             <div className="mt-2 flex items-center gap-3 rounded-md bg-parchment p-3">
               {book.reasonBook && <span className="w-9 flex-none rotate-[-4deg]"><Cover book={book.reasonBook} small className="[&_span]:hidden" /></span>}

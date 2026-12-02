@@ -6,7 +6,7 @@ import Link from "next/link";
 import Cover from "./Cover";
 import Stars from "./Stars";
 import BookPeek, { hasPeek } from "./BookPeek";
-import { Warmth, WhyChip } from "./BookFit";
+import { FitShelf, WhyChip } from "./BookFit";
 import { BookmarkIcon, StarIcon, XIcon, PinIcon, ChatIcon } from "./Icons";
 import { api } from "@/lib/api";
 import { addedToBasket, leftBasket } from "@/lib/basket";
@@ -78,7 +78,7 @@ export default function RecCard({ book, rank, showAvailability, onDismiss, onRat
       </div>
       {(book.match > 0 || why) && (
         <div className="flex h-7 items-center justify-between gap-2">
-          {book.match > 0 ? <Warmth match={book.match} /> : <span />}
+          {book.match > 0 ? <FitShelf match={book.match} /> : <span />}
           {why && <WhyChip why={why} book={book.reasonBook} />}
         </div>
       )}

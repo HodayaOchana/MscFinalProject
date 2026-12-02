@@ -1,19 +1,35 @@
 "use client";
 
 // How a pick fits this reader, in two small marks instead of sentences:
-//   Warmth  - a flame and the match: the warmer the flame, the closer the match
+//   FitShelf - how well the pick fits, as books on a little shelf: the more books, the closer the match
 //   WhyChip - the reader's OWN loved book behind the pick, as a tiny cover (or an icon when there
 //             is none). Hover or tap it and a little bubble says why in words.
 import { useState } from "react";
 import Cover from "./Cover";
-import { FlameIcon, PeopleIcon, OpenBookIcon, SparkIcon, StarIcon } from "./Icons";
+import { PeopleIcon, OpenBookIcon, SparkIcon, StarIcon } from "./Icons";
 
-const flameColor = (m) => (m >= 85 ? "text-rust" : m >= 65 ? "text-[#C9742F]" : "text-gold");
+// how well a pick fits, as books on a little shelf - no numbers: the closer the match, the fuller
+// the shelf of four (an empty place is a dashed outline); a strong fit is nearly full, so it looks
+// strong. The words beside it say the same
+const FITS = [[85, 4, "Made for you"], [65, 3, "A strong fit"], [0, 2, "Worth a try"]];
+const SPINES = [[2, 8, "#C9742F"], [11, 4, "#A55A22"], [20, 6, "#A2431F"], [29, 9, "#8C4A2A"]]; // x, top, colour - each 8 wide
 
-export function Warmth({ match }) {
+export function FitShelf({ match, large = false }) {
+  const [, n, words] = FITS.find(([min]) => match >= min);
   return (
-    <span className="inline-flex items-center gap-1 text-[15px] font-bold text-ink" role="img" aria-label={`${match}% match for you`} title={`${match}% match for you`}>
-      <span className={flameColor(match)}><FlameIcon /></span>{match}%
+    <span className="inline-flex items-end gap-2" title={words}>
+      <svg aria-hidden="true" width={large ? 58 : 41} height={large ? 34 : 24} viewBox="0 0 39 23">
+        {SPINES.map(([x, y, c], i) => (i < n ? (
+          <g key={x}>
+            <rect x={x} y={y} width="8" height={21 - y} rx="1.2" fill={c} />
+            <rect x={x} y={y + 3} width="8" height="1.3" fill="#F9EFDD" opacity=".6" />
+          </g>
+        ) : (
+          <rect key={x} x={x + 0.5} y={y + 0.5} width="7" height={20 - y} rx="1.2" fill="none" stroke="#C9A97F" strokeDasharray="2 1.6" />
+        )))}
+        <rect x="0" y="21" width="39" height="2" rx="1" fill="#8C6A4A" />
+      </svg>
+      <span className={`font-semibold leading-none text-ink-soft ${large ? "text-sm" : "text-xs"}`}>{words}</span>
     </span>
   );
 }

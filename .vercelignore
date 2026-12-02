@@ -1,0 +1,14 @@
+# only the API goes up (the website is a separate Vercel project from web/)
+data
+web
+e2e
+docs
+logs
+scripts
+test
+tries
+db
+node_modules
+.env
+.github
+.claude

@@ -69,7 +69,7 @@ test.describe("shortcuts under an answer", () => {
     await ask(page);
     await page.getByRole("group", { name: "Rate Book One" }).getByRole("button", { name: "5 stars" }).click();
     await expect(page.getByText("✓ Saved")).toBeVisible();
-    await expect(page.getByText("Book One")).toBeVisible();
+    await expect(page.getByText("Book One").first()).toBeVisible();
     expect(writes[0].body).toEqual({ bookId: 1, rating: 5, source: "chat" });
     await page.getByRole("button", { name: "Haven’t read it" }).click();
     await expect(page.getByText("Book Two")).toBeHidden();
@@ -120,7 +120,7 @@ test.describe("reading", () => {
     await mockApi(page, { answer: { reply: "See [My shelf](/shelf) and [this](https://evil.example/login)." } });
     await page.goto("/chat");
     await ask(page);
-    await expect(page.getByRole("link", { name: "My shelf" })).toHaveAttribute("href", "/shelf");
+    await expect(page.getByRole("main").getByRole("link", { name: "My shelf" })).toHaveAttribute("href", "/shelf");
     await expect(page.locator('a[href*="evil.example"]')).toHaveCount(0);
   });
 

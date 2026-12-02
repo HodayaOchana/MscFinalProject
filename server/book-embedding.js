@@ -27,7 +27,10 @@ let extractorPromise = null;
 function extractor() {
   if (!extractorPromise) {
     extractorPromise = import("@xenova/transformers")
-      .then(({ pipeline }) => pipeline("feature-extraction", MODEL))
+      .then(({ pipeline, env }) => {
+        if (process.env.VERCEL) env.cacheDir = "/tmp/transformers-cache"; // node_modules is read-only there
+        return pipeline("feature-extraction", MODEL);
+      })
       .catch((err) => { extractorPromise = null; throw err; });
   }
   return extractorPromise;

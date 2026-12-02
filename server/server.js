@@ -421,6 +421,11 @@ app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
 
 require("./publishers").loadPublishers(db); // publishers the team added -> the authors' dropdown
 
-app.listen(PORT, () => {
-  console.log(`BookBridge API on http://localhost:${PORT}  (try /api/health)`);
-});
+// node server/server.js -> listen; on Vercel api/index.js imports the app instead
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`BookBridge API on http://localhost:${PORT}  (try /api/health)`);
+  });
+}
+
+module.exports = app;

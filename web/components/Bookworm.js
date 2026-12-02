@@ -100,7 +100,7 @@ function pageNotes(page) {
     if (best) out.push({ fact: true, text: `The best-loved book on this page is ${best.title}: ${best.avgRating.toFixed(2)}★ on average from ${fmt(best.ratingCount)} ratings.`, href: `/books/${best.id}`, link: "Open it", from: "the goodbooks-10k ratings in our catalog" });
   }
   const st = page.stats || {};
-  if (st.topPick?.match > 0) out.push({ text: `Your strongest pick right now is ${st.topPick.title} – a ${st.topPick.match}% match.`, href: `/books/${st.topPick.id}`, link: "Open it" });
+  if (st.topPick?.match > 0) out.push({ text: `Your strongest pick right now is ${st.topPick.title}.`, href: `/books/${st.topPick.id}`, link: "Open it" });
   if (st.ratings != null) out.push({ text: `Your picks are built from the ${fmt(st.ratings)} book${st.ratings === 1 ? "" : "s"} you rated. Every rating makes them sharper.`, href: "/rate-more", link: "Rate a few more" });
   if (st.oldestBookmark) out.push({ text: `${st.oldestBookmark.title} has waited in your bookmarks the longest – since ${when(st.oldestBookmark.at)}. Tonight, perhaps?`, href: `/books/${st.oldestBookmark.id}`, link: "Open it" });
   if (st.nightstand > 0) out.push({ text: `${st.nightstand} book${st.nightstand === 1 ? " is" : "s are"} on your nightstand. A chapter before bed?` });
