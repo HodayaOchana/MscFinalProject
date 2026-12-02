@@ -68,7 +68,7 @@ const GENRE_KEYS = new Set(GENRES.map((g) => g.key));
 const SIMILAR_MAX = 30; // "Similar in spirit": 6 at a time, up to 30
 
 const app = express();
-app.use(cors());                          // the website runs on another port in development
+app.use(cors({ maxAge: 7200 }));          // the website runs on another address; the browser keeps the preflight answer 2 hours
 // JSON bodies up to 100 KB - only the team's "add a publisher" form carries a document (up to 2 MB)
 const smallJson = express.json({ limit: "100kb" });
 const docJson = express.json({ limit: "3mb" });

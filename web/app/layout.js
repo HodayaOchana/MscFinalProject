@@ -1,4 +1,10 @@
+import { EB_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+
+// Fonts are downloaded at build time and served from the site itself (no request to Google,
+// no render-blocking stylesheet); globals.css reads them through these variables
+const serif = EB_Garamond({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-eb-garamond" });
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
 
 export const metadata = {
   title: "BookBridge",
@@ -7,16 +13,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <head>
-        {/* Fonts are loaded by the browser (works offline at build time too) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=DM+Sans:wght@400;500;700&display=swap"
-        />
-      </head>
+    <html lang="en" className={`h-full antialiased ${serif.variable} ${sans.variable}`}>
      <body className="min-h-full flex flex-col" suppressHydrationWarning>{children}</body>
     </html>
   );

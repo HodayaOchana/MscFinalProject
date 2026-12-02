@@ -19,8 +19,8 @@
   --color-moss-dark: #47431F;
   --color-moss-soft: #E9E4C8;
   --color-gold: #C58A2E;
-  --font-serif: "EB Garamond", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-serif: var(--font-eb-garamond), "EB Garamond", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
 }
 
 html { color-scheme: light; background: var(--color-parchment); }
