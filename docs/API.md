@@ -355,4 +355,3 @@ Only signed-in users whose email is on `ADMIN_EMAILS` (`server/admin-routes.js`)
 - **Missing optional tables** (search history, book views, reader tags, EASE): the routes keep working and simply skip that part.
 - **Deleting an account** deletes its data (`ON DELETE CASCADE`).
 
-*Generated from the route comments in `server/*.js` (November 2026). When a route changes, update the comment at the top of its file and this page.*
