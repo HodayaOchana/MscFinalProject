@@ -35,6 +35,7 @@ MiniLM 17.0% -> mpnet 22.4% readers agree@10 (`CBF/compare-embeddings.js`), v4 2
 | Haiku 174/174 checks, 33 scenarios, 35 answers, 0 invented books; latency, tokens, cost | [`data/eval-chat-results-claude-haiku-5-5.json`](../data/eval-chat-results-claude-haiku-5-5.json) (run of 14/11/2026) |
 | Sonnet 151/151, 29 scenarios, 31 answers | [`data/eval-chat-results-claude-sonnet-5-5.json`](../data/eval-chat-results-claude-sonnet-5-5.json) |
 | Prompt injection 12/12 for each model | [`data/eval-attacks-results-claude-haiku-5-5.json`](../data/eval-attacks-results-claude-haiku-5-5.json), [`data/eval-attacks-results-claude-sonnet-5-5.json`](../data/eval-attacks-results-claude-sonnet-5-5.json) |
+| Faithfulness 69/76 claims in 8 answers, judge Sonnet (4.8.6, 5.3) | [`data/eval-faithfulness-2026-11-08.json`](../data/eval-faithfulness-2026-11-08.json) (made by `node server/eval-faithfulness.js`, which saves to `logs/`; copied to `data/`) |
 | Gatekeeper 8/8 | [`data/eval-gatekeeper-results-claude-haiku-5-5.json`](../data/eval-gatekeeper-results-claude-haiku-5-5.json) |
 | Catalog search: 40 queries, Hit@6 / MRR, search time | [`data/eval-search-results-vector.json`](../data/eval-search-results-vector.json), [`data/eval-search-results-hybrid.json`](../data/eval-search-results-hybrid.json) |
 
@@ -62,7 +63,6 @@ The project was developed over several months, with many experiments along the w
 |---|---|
 | Availability query p95 36-46 ms, 100 readers, 10 parallel requests (Hadar 5.4, Hodaya 5.5) | First stage of [`library/test-availability.js`](../library/test-availability.js), on a local copy of the database (PostgreSQL 16, 27 branches, 10,000 books, 40,052 simulated inventory rows). Times depend on the machine. |
 | New reader with no ratings gets 10 recommendations in all 24 options: no genre, and each of the 23 genres (Hadar 5.4, Hodaya 5.5) | The recommendation engine was called for a reader with no ratings, once with no genre and once for each genre, on the same local database copy. |
-| Faithfulness 69/76 claims (Hodaya 4.8.6, 5.3) | `node server/eval-faithfulness.js`; the result is saved to `logs/`, which is not in git. |
 
 ## Tests
 
