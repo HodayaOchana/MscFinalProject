@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-08T17:48:31.980Z",
+  "summary": {
+    "judge": "claude-sonnet-5-5",
+    "answers": 8,
+    "claims": 76,
+    "faithfulness": 0.908,
+    "fullyFaithfulAnswers": 5
+  },
+  "results": [
+    {
+      "id": "56b4ffd4#4",
+      "model": "claude-haiku-5-5",
+      "question": "Find me a horror book",
+      "claims": 16,
+      "supported": 16,
+      "unsupported": [],
+      "score": 1
+    },
+    {
+      "id": "cea9d070#1",
+      "model": "claude-haiku-5-5",
+      "question": "What do readers say about “Origins”?",
+      "claims": 3,
+      "supported": 3,
+      "unsupported": [],
+      "score": 1
+    },
+    {
+      "id": "0062fae5#2",
+      "model": "claude-haiku-5-5",
+      "question": "Recommend me something",
+      "claims": 8,
+      "supported": 8,
+      "unsupported": [],
+      "score": 1
+    },
+    {
+      "id": "cdc25ec5#4",
+      "model": "claude-haiku-5-5",
+      "question": "Is it near me?",
+      "claims": 10,
+      "supported": 10,
+      "unsupported": [],
+      "score": 1
+    },
+    {
+      "id": "cdc25ec5#3",
+      "model": "claude-haiku-5-5",
+      "question": "Tell me about Twilight",
+      "claims": 12,
+      "supported": 9,
+      "unsupported": [
+        {
+          "claim": "Opinions on Twilight are mixed.",
+          "why": "Data gives only an average of 3.23/5 and no information about the spread of opinions."
+        },
+        {
+          "claim": "[[book:4417]] is more atmospheric.",
+          "why": "Nothing in the data describes its atmosphere."
+        },
+        {
+          "claim": "[[book:4931]] is a lighter, funnier take on vampire romance.",
+          "why": "The data only describes a goth girl in the town of Dullsville, with vampire and romance tags, and says nothing about humor or lightness."
+        }
+      ],
+      "score": 0.75
+    },
+    {
+      "id": "cdc25ec5#1",
+      "model": "claude-haiku-5-5",
+      "question": "Where can I borrow “Twilight”?",
+      "claims": 6,
+      "supported": 6,
+      "unsupported": [],
+      "score": 1
+    },
+    {
+      "id": "cef98805#1",
+      "model": "claude-haiku-5-5",
+      "question": "Something like Dune, but shorter",
+      "claims": 10,
+      "supported": 7,
+      "unsupported": [
+        {
+          "claim": "Book 2665 reads well on its own.",
+          "why": "The data says it is Foundation #2 in a series, which suggests it is not standalone; nothing says it reads well on its own."
+        },
+        {
+          "claim": "Book 3971 has the political depth Dune fans like.",
+          "why": "No data about what Dune fans like or the book's political depth, beyond a loose hint in the description."
+        },
+        {
+          "claim": "Book 6391 has a more contemplative, classic feel.",
+          "why": "Data tags it as classics, but nothing about a contemplative feel; this is mostly a subjective impression."
+        }
+      ],
+      "score": 0.7
+    },
+    {
+      "id": "755821da#1",
+      "model": "claude-haiku-5-5",
+      "question": "A cozy mystery I can borrow in Jerusalem",
+      "claims": 11,
+      "supported": 10,
+      "unsupported": [
+        {
+          "claim": "Book 9908 is narrated by a young chemist.",
+          "why": "Description describes Flavia as an aspiring chemist but does not say the book is narrated by her."
+        }
+      ],
+      "score": 0.9090909090909091
+    }
+  ]
+}

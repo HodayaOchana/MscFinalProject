@@ -34,7 +34,7 @@ MiniLM 17.0% -> mpnet 22.4% readers agree@10 (`CBF/compare-embeddings.js`), v4 2
 |---|---|
 | Haiku 174/174 checks, 33 scenarios, 35 answers, 0 invented books; latency, tokens, cost | [`data/eval-chat-results-claude-haiku-5-5.json`](../data/eval-chat-results-claude-haiku-5-5.json) (run of 14/11/2026) |
 | Sonnet 151/151, 29 scenarios, 31 answers | [`data/eval-chat-results-claude-sonnet-5-5.json`](../data/eval-chat-results-claude-sonnet-5-5.json) |
-| Prompt injection 12/12 for each model | `data/eval-attacks-results-*.json` |
+| Prompt injection 12/12 for each model | [`data/eval-attacks-results-claude-haiku-5-5.json`](../data/eval-attacks-results-claude-haiku-5-5.json), [`data/eval-attacks-results-claude-sonnet-5-5.json`](../data/eval-attacks-results-claude-sonnet-5-5.json) |
 | Gatekeeper 8/8 | [`data/eval-gatekeeper-results-claude-haiku-5-5.json`](../data/eval-gatekeeper-results-claude-haiku-5-5.json) |
 | Catalog search: 40 queries, Hit@6 / MRR, search time | [`data/eval-search-results-vector.json`](../data/eval-search-results-vector.json), [`data/eval-search-results-hybrid.json`](../data/eval-search-results-hybrid.json) |
 
