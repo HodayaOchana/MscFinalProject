@@ -89,8 +89,8 @@ const { tidyTitles, takeFollowUps, ground, suggestedIn, reasonsIn, readerTexts, 
 const { gateActions, describe } = require("./chat-judge");
 const { parseNearby, getAvailability, NearbyError } = require("../library/availability");
 
-// Haiku while developing (~20x cheaper); the proposal's choice for the evaluation
-// and the demo is Sonnet (section 6): CHAT_MODEL=claude-sonnet-5-5 in .env
+// Haiku is the default (report section 4.8.5: passed all checks, 17x cheaper);
+// Sonnet is available with CHAT_MODEL=claude-sonnet-5-5 in .env
 const MODEL = process.env.CHAT_MODEL || "claude-haiku-5-5";
 // a declined request is re-run on Anthropic's fallback model - Sonnet only (Haiku has no server-side fallback)
 const FALLBACK = MODEL === "claude-sonnet-5-5" ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : { betas: [] };
